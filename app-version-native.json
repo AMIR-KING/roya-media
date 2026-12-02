@@ -1,12 +1,11 @@
 {
-  "versionCode": 3,
-  "versionName": "1.0.2",
-  "apkUrl": "https://github.com/AMIRFZ24/reelmedia/releases/download/native-v1.0.2/RoyaMedia-Native-1.0.2.apk",
-  "apkSha256": "3efb5093ae41f31a7d513089c7f44e7a3ee17cce3ab13ea150bf0039aaba4228",
+  "versionCode": 5,
+  "versionName": "1.0.4",
+  "apkUrl": "https://github.com/AMIRFZ24/reelmedia/releases/download/native-v1.0.4/RoyaMedia-Native-1.0.4.apk",
+  "apkSha256": "6cd6cdc08b380afa4d7355c4e147459728c5c7a6f542f3f4a80cb59d7eb26355",
   "changelog": [
-    "🛠️ رفع کرش هنگام باز شدن برنامه — کتابخانهٔ گمشدهٔ ایموجی اضافه شد",
-    "🖼️ رفع کرش پوسترها — کتابخانه‌های Coil کامل شد",
-    "🔥 اتصال Firebase با کلید واقعی — توکن پوش حالا ساخته می‌شود",
+    "🛠️ رفع کرش هنگام باز شدن — کلاس‌های R کتابخانه‌ها به بیلد اضافه شد",
+    "🩺 گزارش‌گیر کرش داخلی — علت هر کرش در Downloads/RoyaMedia-crash.txt نوشته می‌شود",
     "✨ صفحهٔ آغازین برندشده — زوم سه‌بعدی و جاروی نور",
     "🔄 جاروی کاتالوگ — 120 صفحه برای هر نوع، ادامه از صفحهٔ ذخیره‌شده",
     "📈 شبکهٔ «تازه‌ترین‌ها» با اسکرول رشد می‌کند + رفع باگ صفحهٔ جزئیات"
