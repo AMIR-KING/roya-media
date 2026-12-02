@@ -1,10 +1,11 @@
 {
-  "versionCode": 5,
-  "versionName": "1.0.4",
-  "apkUrl": "https://github.com/AMIRFZ24/reelmedia/releases/download/native-v1.0.4/RoyaMedia-Native-1.0.4.apk",
-  "apkSha256": "6cd6cdc08b380afa4d7355c4e147459728c5c7a6f542f3f4a80cb59d7eb26355",
+  "versionCode": 6,
+  "versionName": "1.0.5",
+  "apkUrl": "https://github.com/AMIRFZ24/reelmedia/releases/download/native-v1.0.5/RoyaMedia-Native-1.0.5.apk",
+  "apkSha256": "47d93c057814d3d734171a63e316f267f520a7f8aa161617fd401500ef022af7",
   "changelog": [
-    "🛠️ رفع کرش هنگام باز شدن — کلاس‌های R کتابخانه‌ها به بیلد اضافه شد",
+    "🛠️ رفع کرش هنگام باز شدن — کلاس‌های javax.inject به بیلد اضافه شد (علت کرش ۱٫۰٫۴)",
+    "🛡️ خرابی پوش دیگر برنامه را نمی‌بندد — خطای Firebase فقط ثبت می‌شود",
     "🩺 گزارش‌گیر کرش داخلی — علت هر کرش در Downloads/RoyaMedia-crash.txt نوشته می‌شود",
     "✨ صفحهٔ آغازین برندشده — زوم سه‌بعدی و جاروی نور",
     "🔄 جاروی کاتالوگ — 120 صفحه برای هر نوع، ادامه از صفحهٔ ذخیره‌شده",
