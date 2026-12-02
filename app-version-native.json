@@ -1,0 +1,12 @@
+{
+  "versionCode": 1,
+  "versionName": "1.0.0",
+  "apkUrl": "https://github.com/AMIRFZ24/reelmedia/releases/download/native-v1.0.0/RoyaMedia-Native-1.0.0.apk",
+  "apkSha256": "827c8c30a4742dfc03b0e623adb5e311fc99781fe571e2fe1b618700782e2fa3",
+  "changelog": [
+    "🏠 خانهٔ نیتیو با Jetpack Compose — فیلم‌ها و سریال‌ها از DarkNama",
+    "🔄 بررسی و نصب آپدیت از داخل برنامه",
+    "⚙️ تنظیمات تم و زبان (فارسی / English)",
+    "🔔 اعلان به‌روزرسانی با دکمه‌های اقدام"
+  ]
+}
