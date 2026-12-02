@@ -1,12 +1,13 @@
 {
-  "versionCode": 1,
-  "versionName": "1.0.0",
-  "apkUrl": "https://github.com/AMIRFZ24/reelmedia/releases/download/native-v1.0.0/RoyaMedia-Native-1.0.0.apk",
-  "apkSha256": "827c8c30a4742dfc03b0e623adb5e311fc99781fe571e2fe1b618700782e2fa3",
+  "versionCode": 2,
+  "versionName": "1.0.1",
+  "apkUrl": "https://github.com/AMIRFZ24/reelmedia/releases/download/native-v1.0.1/RoyaMedia-Native-1.0.1.apk",
+  "apkSha256": "7b7f2485f03456e6f3463f332b70cc563407a38c4a52efacd8785f0874e6672d",
   "changelog": [
-    "🏠 خانهٔ نیتیو با Jetpack Compose — فیلم‌ها و سریال‌ها از DarkNama",
-    "🔄 بررسی و نصب آپدیت از داخل برنامه",
-    "⚙️ تنظیمات تم و زبان (فارسی / English)",
-    "🔔 اعلان به‌روزرسانی با دکمه‌های اقدام"
+    "🛠️ رفع کرش هنگام باز شدن برنامه — کلاس گمشدهٔ Compose اضافه شد",
+    "🔥 اتصال Firebase — اعلان‌های پوش فعال شد",
+    "✨ شیشهٔ واقعی با تاری، حلقهٔ RGB چرخان و زوم سینمایی هیرو",
+    "🌐 جزئیات کامل دوزبانه + لیست کامل ژانرها",
+    "🐛 اصلاح نمایش کیفیت دانلودها"
   ]
 }
