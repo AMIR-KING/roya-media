@@ -1,15 +1,14 @@
 {
-  "versionCode": 7,
-  "versionName": "1.0.6",
-  "apkUrl": "https://github.com/AMIRFZ24/reelmedia/releases/download/native-v1.0.6/RoyaMedia-Native-1.0.6.apk",
-  "apkSha256": "e7900a53837cd00e90b05f369b55b05b2a4726dc87440380b11289b6d5ed5416",
+  "versionCode": 8,
+  "versionName": "1.0.7",
+  "apkUrl": "https://github.com/AMIRFZ24/reelmedia/releases/download/native-v1.0.7/RoyaMedia-Native-1.0.7.apk",
+  "apkSha256": "cea3209cfb2e45639ce0cc77e91bea6c0fbffbb39ace0684d9ca41ae14610289",
   "changelog": [
-    "💎 پوسترهای شیشه مایع",
-    "🖼️ هیروی جزئیات بدون انیمیشن",
-    "📑 تب‌های جزئیات موقع اسکرول پنهان می‌شن",
-    "📥 بخش دانلود مینیمال iOS",
-    "🚫 دکمه ADM از کیفیت‌ها حذف شد",
-    "🔔 اعلان آپدیت و پنجره آپدیت هماهنگ شدن",
-    "⚡ عملکرد بهتر و مصرف باتری کمتر"
+    "🐛 رفع تکثیر پوسترها در فیلم‌ها و سریال‌ها",
+    "🕐 رفع تداخل عنوان صفحه با ساعت وضعیت",
+    "💎 برگشتن متن چیپ ژانر و نوار شیشه‌ای پوسترها",
+    "🌈 رفع خطوط رنگین‌کمانی روی داک",
+    "📥 دکمه دانلود کیفیت‌ها آیکونی شد",
+    "🏷️ چیپ‌های ژانر صفحه جزئیات متن‌دار شدن"
   ]
 }
