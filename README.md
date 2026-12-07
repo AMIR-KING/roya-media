@@ -2,7 +2,7 @@
 
 ![version 1.2.8](https://img.shields.io/badge/version-1.2.8-0a84ff) ![Android 7.0+](https://img.shields.io/badge/Android-7.0%2B-30d158) ![downloads](https://img.shields.io/github/downloads/AMIR-KING/roya-media/total) ![stars](https://img.shields.io/github/stars/AMIR-KING/roya-media) ![forks](https://img.shields.io/github/forks/AMIR-KING/roya-media)
 
-## Roya Media
+## Roya Media Developed By 𝙰𝙼𝙸𝚁
 
 فیلم و سریال، دنیای آزادی
 
