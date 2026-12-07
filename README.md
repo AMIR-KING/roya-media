@@ -19,7 +19,7 @@
 
 ### ⬇️ دانلود
 
-| 🤖 [دانلود اپ اندروید — نسخه 1.2.9](https://github.com/AMIR-KING/roya-media/releases/download/latest/RoyaMedia-1.2.9.1.apk) | 🪟 [دانلود نسخه ویندوز — نسخه 1.2.6](https://github.com/AMIR-KING/roya-media/releases/download/latest/Roya-Media-Windows-Setup-1.2.6.exe) |
+| 🤖 [دانلود اپ اندروید — نسخه 1.2.9.1](https://github.com/AMIR-KING/roya-media/releases/download/latest/RoyaMedia-1.2.9.1.apk) | 🪟 [دانلود نسخه ویندوز — نسخه 1.2.6](https://github.com/AMIR-KING/roya-media/releases/download/latest/Roya-Media-Windows-Setup-1.2.6.exe) |
 |---|---|
 
 ### 📋 نیازمندی‌ها
