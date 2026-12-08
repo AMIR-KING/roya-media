@@ -2251,7 +2251,7 @@ html[data-theme="light"] #updDlg .upd-row.t-sec .upd-ico{background:var(--tc)}
     <div class="load-tag txtFade" id="loadTag"><span class="tw" style="--i:0">فیلم&nbsp;</span><span class="tw" style="--i:1">و&nbsp;</span><span class="tw" style="--i:2">سریال،&nbsp;</span><span class="tw" style="--i:3">دنیای&nbsp;</span><span class="tw" style="--i:4">آزادی</span></div>
     <div class="sp-phase txtFade" id="spMsg">در حال آماده‌سازی…</div>
   </div>
-  <div class="ver" id="splashVer">ROYA MEDIA&nbsp;&nbsp;v1.2.10.14</div>
+  <div class="ver" id="splashVer">ROYA MEDIA&nbsp;&nbsp;v1.2.10.15</div>
 </div>
 
 <!-- SB1 (1.2.2 bug #1): solid-black status-bar strip, exactly --sat tall -->
@@ -4107,7 +4107,7 @@ var USERRATES_KEY="rm_userrates";
 var SRSTYLE_KEY="rellmedia.searchstyle.v1";
 var UPD_SHOWN_KEY="rellmedia-upd-shown-v1";
 var GH_ETAG_KEY="rellmedia-gh-etag";
-var APP_VER = { code: 156, name: "1.2.10.14" };
+var APP_VER = { code: 157, name: "1.2.10.15" };
 function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function lsSetRaw(k,v){try{localStorage.setItem(k,v);return true;}catch(e){return false;}}
 function lsDel(k){try{localStorage.removeItem(k);}catch(e){}}
@@ -4860,7 +4860,7 @@ function rmSyncSchedule(){
 var RM_FEED_TIMER=null;
 function rmFeedSchedule(){
   if(RM_FEED_TIMER)return;
-  RM_FEED_TIMER=setInterval(function(){try{if(typeof nbIsPowerSaver==="function"&&nbIsPowerSaver())return;rmContentFeedFetch("interval");}catch(e){}},5*60*1000);
+  RM_FEED_TIMER=setInterval(function(){try{if(typeof nbIsPowerSaver==="function"&&nbIsPowerSaver())return;rmContentFeedFetch("interval");}catch(e){}},15*60*1000);
 }
 
 /* ---------- content feed (ITEM #167, JS half) ----------
@@ -14628,7 +14628,7 @@ function bInit(){
   autoSaveLogOnLaunch();
   __updDiag.started = Date.now();
   runUpdCheck(false);
-  setInterval(function(){ if (!document.hidden) runUpdCheck(false); }, 300000); /* ITEM #120: no periodic work while hidden (visibilitychange re-checks on return) */
+  setInterval(function(){ if (!document.hidden) runUpdCheck(false); }, 900000); /* ITEM #120: no periodic work while hidden (visibilitychange re-checks on return) */
   document.addEventListener("visibilitychange", function(){ if (!document.hidden){ runUpdCheck(false); try{restoreUpdPending();}catch(e){} } }); /* ITEM #112: warm return re-checks (min-gap guarded) + warm update-tap: a notification tap while the app was alive leaves its payload in getLaunchUpdate()/UPD_PENDING_KEY — re-reading here shows the dialog immediately instead of waiting for the next 5-min check (dedupe above: an already-seen payload never re-shows) */
 }
 bInit();
