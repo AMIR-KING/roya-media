@@ -168,8 +168,8 @@ body{font-family:'IRANSans',Tahoma,system-ui,sans-serif;font-weight:800; /* ITEM
    — and #views is shifted down by --sat, so the stuck header abuts the
    strip's bottom edge, never under it. Sheets/dock/toast (z 55+) stay above. */
 #sbStrip{position:fixed;top:0;left:0;right:0;height:var(--sat);margin:0;padding:0;border:0;border-radius:0;background:var(--bg);z-index:19;pointer-events:none}
-/* ITEM #261 (2026-12-08): bottom safe-area strip — the mirror of #sbStrip at the top. The band under the dock (dock gap + gesture area) is always plain page bg (var(--bg)), never white/card. z-index 54: below the dock (55) and below every sheet/page (60+), above the views — so it can never cover a sheet or a page, and scrolling content (which already clears 118px+sab at the bottom of every .view) never shows through it. No wrapper, no padding-bottom with a card background anywhere behind the dock. */
-#sbBottom{position:fixed;left:0;right:0;bottom:0;height:calc(var(--dockOff) + var(--sab) + 48px);background:var(--bg);z-index:54;pointer-events:none}
+/* ITEM #261 (2026-12-08) + 1.2.10.12 follow-up: bottom safe-area strip — the mirror of #sbStrip at the top. Height 104px (was 48px): it now covers the WHOLE dock zone, dock top edge -> screen bottom, full width, opaque plain page bg (var(--bg)). The dock capsule is ~85px tall, so 104px reaches ~7px above its top edge. z-index 54: below the dock (55) and below every sheet/page (60+) and toast (120), above the views and the download pill (50) — so nothing (coloured circles, shadows, parked overlays) can ever peek around the dock's rounded corners or side margins; behind and below the dock is only page bg. The pill's visible part sits above the dock, so it is untouched; scrolling content already clears 118px+sab at the bottom of every .view. */
+#sbBottom{position:fixed;left:0;right:0;bottom:0;height:calc(var(--dockOff) + var(--sab) + 104px);background:var(--bg);z-index:54;pointer-events:none}
 button{font-family:inherit;cursor:pointer;color:inherit;background:none;border:0;padding:0}
 input{font-family:inherit;color:inherit}
 img{display:block;max-width:100%}
@@ -2251,7 +2251,7 @@ html[data-theme="light"] #updDlg .upd-row.t-sec .upd-ico{background:var(--tc)}
     <div class="load-tag txtFade" id="loadTag"><span class="tw" style="--i:0">فیلم&nbsp;</span><span class="tw" style="--i:1">و&nbsp;</span><span class="tw" style="--i:2">سریال،&nbsp;</span><span class="tw" style="--i:3">دنیای&nbsp;</span><span class="tw" style="--i:4">آزادی</span></div>
     <div class="sp-phase txtFade" id="spMsg">در حال آماده‌سازی…</div>
   </div>
-  <div class="ver" id="splashVer">ROYA MEDIA&nbsp;&nbsp;v1.2.10.11</div>
+  <div class="ver" id="splashVer">ROYA MEDIA&nbsp;&nbsp;v1.2.10.12</div>
 </div>
 
 <!-- SB1 (1.2.2 bug #1): solid-black status-bar strip, exactly --sat tall -->
@@ -4106,7 +4106,7 @@ var USERRATES_KEY="rm_userrates";
 var SRSTYLE_KEY="rellmedia.searchstyle.v1";
 var UPD_SHOWN_KEY="rellmedia-upd-shown-v1";
 var GH_ETAG_KEY="rellmedia-gh-etag";
-var APP_VER = { code: 153, name: "1.2.10.11" };
+var APP_VER = { code: 154, name: "1.2.10.12" };
 function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function lsSetRaw(k,v){try{localStorage.setItem(k,v);return true;}catch(e){return false;}}
 function lsDel(k){try{localStorage.removeItem(k);}catch(e){}}
