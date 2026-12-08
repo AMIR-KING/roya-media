@@ -1,6 +1,6 @@
 ![Roya Media](.github/assets/banner.svg)
 
-![version 1.2.10.3](https://img.shields.io/badge/version-1.2.10.3-0a84ff) ![Android 7.0+](https://img.shields.io/badge/Android-7.0%2B-30d158) ![downloads](https://img.shields.io/github/downloads/AMIR-KING/roya-media/total) ![stars](https://img.shields.io/github/stars/AMIR-KING/roya-media) ![forks](https://img.shields.io/github/forks/AMIR-KING/roya-media)
+![version 1.2.10.4](https://img.shields.io/badge/version-1.2.10.4-0a84ff) ![Android 7.0+](https://img.shields.io/badge/Android-7.0%2B-30d158) ![downloads](https://img.shields.io/github/downloads/AMIR-KING/roya-media/total) ![stars](https://img.shields.io/github/stars/AMIR-KING/roya-media) ![forks](https://img.shields.io/github/forks/AMIR-KING/roya-media)
 
 ## Roya Media <span style="font-size:60%;color:#7d8590">Developed By 𝙰𝙼𝙸𝚁</span>
 
@@ -19,7 +19,7 @@
 
 ### ⬇️ دانلود
 
-| 🤖 [دانلود اپ اندروید — نسخه 1.2.10.3](https://github.com/AMIR-KING/roya-media/releases/download/latest/RoyaMedia-1.2.10.3.apk) | 🪟 [دانلود نسخه ویندوز — نسخه 1.2.6](https://github.com/AMIR-KING/roya-media/releases/download/latest/Roya-Media-Windows-Setup-1.2.6.exe) |
+| 🤖 [دانلود اپ اندروید — نسخه 1.2.10.4](https://github.com/AMIR-KING/roya-media/releases/download/latest/RoyaMedia-1.2.10.4.apk) | 🪟 [دانلود نسخه ویندوز — نسخه 1.2.6](https://github.com/AMIR-KING/roya-media/releases/download/latest/Roya-Media-Windows-Setup-1.2.6.exe) |
 |---|---|
 
 ### 📋 نیازمندی‌ها
