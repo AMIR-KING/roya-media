@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=overlays-content" />
 <meta name="color-scheme" content="dark" /> <!-- v1.1.77k: AMOLED black only -->
-<meta name="theme-color" id="themeColorMeta" content="#000000" />
+<meta name="theme-color" id="themeColorMeta" content="#080B12" />
 <style>html,body{background:#000;color-scheme:dark;margin:0}/* v1.1.77m: first-paint black — first CSS in <head>, so the first paint is black, never white; #splash is black pre-CSS. 1181a: #bootSplash inline splash REMOVED (1.1.51 loading page restored, static); the first-paint black stays */#splash{background:#000;display:none}</style> 
 <link rel="icon" href="data:," />
 <link rel="preload" as="image" type="image/png" href="splash-logo.png" fetchpriority="high" />
@@ -59,9 +59,9 @@
   var pref="system"; try { var s=localStorage.getItem("rellmedia.theme.v1"); if(s==="light"||s==="dark"||s==="system")pref=s; } catch(e0) {}
   var eff=pref; if(pref==="system"){ try { eff=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark"; } catch(e1) { eff="dark"; } }
   document.documentElement.setAttribute("data-theme",eff);
-  var m=document.querySelector('meta[name="theme-color"]'); if(!m){ m=document.createElement("meta"); m.setAttribute("name","theme-color"); document.head.appendChild(m); } m.setAttribute("content",eff==="light"?"#f4f6fa":"#000000");
+  var m=document.querySelector('meta[name="theme-color"]'); if(!m){ m=document.createElement("meta"); m.setAttribute("name","theme-color"); document.head.appendChild(m); } m.setAttribute("content",eff==="light"?"#f4f6fa":"#080B12");
   try { var nb=window.RellNative||window.AMIRNative; if(nb&&typeof nb.setThemeMode==="function")nb.setThemeMode(pref); } catch(e2) {}
-  try { if(window.matchMedia){ var mq=matchMedia("(prefers-color-scheme: light)"); var h=function(){ try { var p2=localStorage.getItem("rellmedia.theme.v1"); if(p2&&p2!=="system")return; var e2=mq.matches?"light":"dark"; document.documentElement.setAttribute("data-theme",e2); var m2=document.querySelector('meta[name="theme-color"]'); if(m2)m2.setAttribute("content",e2==="light"?"#f4f6fa":"#000000"); } catch(e3) {} }; if(mq.addEventListener)mq.addEventListener("change",h); else if(mq.addListener)mq.addListener(h); } } catch(e4) {}
+  try { if(window.matchMedia){ var mq=matchMedia("(prefers-color-scheme: light)"); var h=function(){ try { var p2=localStorage.getItem("rellmedia.theme.v1"); if(p2&&p2!=="system")return; var e2=mq.matches?"light":"dark"; document.documentElement.setAttribute("data-theme",e2); var m2=document.querySelector('meta[name="theme-color"]'); if(m2)m2.setAttribute("content",e2==="light"?"#f4f6fa":"#080B12"); } catch(e3) {} }; if(mq.addEventListener)mq.addEventListener("change",h); else if(mq.addListener)mq.addListener(h); } } catch(e4) {}
 } catch(e5) {} /* FIX 2026-12-07 (#113 verify): the outer try opened by the IIFE had no catch — the whole bootstrap block failed to parse (one SyntaxError per page load) and NEVER ran */
 })(); /* ITEM #109: theme bootstrap */
 
@@ -100,7 +100,7 @@
    Legacy 1.2.0 token names are kept (same values family) so every other
    part file keeps working unchanged. */
 :root{
-  --bg:#000000;--surface:#0c1424;--card:#0f1b30;--card2:#15233e;
+  --bg:#080B12;--surface:#0c1424;--card:#0f1b30;--card2:#15233e;
   --text:#f5f8ff;--muted:#a9b8d4;--muted2:#8fa0c0;
   --border:rgba(140,180,255,.16);--border2:rgba(255,255,255,.14);
   --accent:#0a84ff;--gold:#ffd60a;--gold-ink:#1a1500;
@@ -121,7 +121,7 @@
   --heroH:280px;--tHero:24px;--tSec:20px;--tCard:15px;--tMeta:12.5px;
   --sh:0 6px 18px rgba(0,0,0,.45);
   --railW:130px;--gap:10px;--chipP:9px 14px;--dockBg:#0d1626;
-  --btnR:99px;--dockH:52px;--dockOff:12px;--dockOn:#0a84ff;
+  --btnR:99px;--dockH:52px;--dockOff:8px;--dockOn:#0a84ff;
   --logoH:48px;--ttlSize:22px;--searchH:52px;--searchR:14px;
   --fs:14px;--bhSize:28px;
   /* IB1 (iOS icons + browser button, 2026-12-06): preview #root vars —
@@ -2251,7 +2251,7 @@ html[data-theme="light"] #updDlg .upd-row.t-sec .upd-ico{background:var(--tc)}
     <div class="load-tag txtFade" id="loadTag"><span class="tw" style="--i:0">فیلم&nbsp;</span><span class="tw" style="--i:1">و&nbsp;</span><span class="tw" style="--i:2">سریال،&nbsp;</span><span class="tw" style="--i:3">دنیای&nbsp;</span><span class="tw" style="--i:4">آزادی</span></div>
     <div class="sp-phase txtFade" id="spMsg">در حال آماده‌سازی…</div>
   </div>
-  <div class="ver" id="splashVer">ROYA MEDIA&nbsp;&nbsp;v1.2.10.12</div>
+  <div class="ver" id="splashVer">ROYA MEDIA&nbsp;&nbsp;v1.2.10.13</div>
 </div>
 
 <!-- SB1 (1.2.2 bug #1): solid-black status-bar strip, exactly --sat tall -->
@@ -3894,6 +3894,7 @@ function nbUnsubscribeAllTopic(){ /* ITEM #183: master OFF unsubscribes topic "a
   return ok;
 }
 function nbSetThemeMode(mode){ return nbCall("setThemeMode", [mode], false); }
+function nbSetTheme(dark){ return nbCall("setTheme", [!!dark], false); } /* ITEM #263: native applyBars(dark) via RellNative.setTheme — the JS bridge in this build is RellNative (not AndroidBridge). No-op on builds without setTheme. */
 function nbGetStatusBarHeight(){ return nbCall("getStatusBarHeight", [], 0); }
 function nbGetRefreshRate(){ return nbCall("getRefreshRate", [], 0); } /* ITEM #120: Display.getRefreshRate (Hz, 0 = unknown). */
 function nbGetTotalRamGB(){ return nbCall("getTotalRamGB", [], 0); } /* ITEM #120: ActivityManager totalMem in GB (0 = unknown). */
@@ -3913,7 +3914,7 @@ function nbAbandonAudioFocus(){ nbCall("abandonAudioFocus", [], false); }
 function nbGetLocalVideoUri(id){ return nbCall("getLocalVideoUri", [+id || 0], ""); } /* ITEM #106.7: file:// URL for a done download ("" if missing). */
 window.__onAudioFocusLoss = function(){ var v = tzVideoEl(); if (v && !v.paused){ try { v.pause(); } catch (e){} } }; /* ITEM #106.6 */
 function nbSetBars(isLight){ return nbCall("setBars", [!!isLight], false); }
-function nbSetNavBarColor(hex){ return nbCall("setNavBarColor", [String(hex||"")], false); } /* ITEM #261: native navigation-bar + window background colour. Native implements setNavBarColor(hex) (see MainActivity-nav-patch.kt); nbCall no-ops (false) on builds without it, so this can never break the UI. Light = #f4f6fa (same --bg), dark = #000000; divider transparent on the native side. */
+function nbSetNavBarColor(hex){ return nbCall("setNavBarColor", [String(hex||"")], false); } /* ITEM #261: native navigation-bar + window background colour. Native implements setNavBarColor(hex) (see MainActivity-nav-patch.kt); nbCall no-ops (false) on builds without it, so this can never break the UI. Light = #f4f6fa (same --bg), dark = #080B12; divider transparent on the native side. */
 function setBars(isLight){ return nbSetBars(isLight); } /* plain-named global (1.2.0 mg-1208sb: transparent bar + icon appearance in one call) */
 function setPredictiveBack(enabled){ return nbSetPredictiveBack(enabled); } /* plain-named global (1.2.0 contract addition) */
 function nbGetFilmDlProgress(id){ return nbCall("getFilmDlProgress", [+id], "null"); }
@@ -4106,7 +4107,7 @@ var USERRATES_KEY="rm_userrates";
 var SRSTYLE_KEY="rellmedia.searchstyle.v1";
 var UPD_SHOWN_KEY="rellmedia-upd-shown-v1";
 var GH_ETAG_KEY="rellmedia-gh-etag";
-var APP_VER = { code: 154, name: "1.2.10.12" };
+var APP_VER = { code: 155, name: "1.2.10.13" };
 function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function lsSetRaw(k,v){try{localStorage.setItem(k,v);return true;}catch(e){return false;}}
 function lsDel(k){try{localStorage.removeItem(k);}catch(e){}}
@@ -4220,7 +4221,7 @@ function loadTheme(){try{var v=lsGet(THEME_KEY);if(v==="light"||v==="dark"||v===
 function saveTheme(v){if(v!=="light"&&v!=="dark"&&v!=="system")v="system";return lsSetRaw(THEME_KEY,v);}
 function rmThemeResolve(){var p=loadTheme();if(p==="light")return "light";if(p==="dark")return "dark";try{return (window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark";}catch(e){return "dark";}}
 function rmThemeIsLight(){try{return document.documentElement.getAttribute("data-theme")==="light";}catch(e){return false;}}
-function rmThemeApply(){try{var t=rmThemeResolve();document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="light"?"#f4f6fa":"#000000");try{if(typeof nbSetThemeMode==="function")nbSetThemeMode(loadTheme());}catch(e2){}try{if(typeof setBars==="function")setBars(t==="light");}catch(e3){}try{if(typeof nbSetNavBarColor==="function")nbSetNavBarColor(t==="light"?"#f4f6fa":"#000000");}catch(e4){}return t;}catch(e){return "dark";}}
+function rmThemeApply(){try{var t=rmThemeResolve();document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="light"?"#f4f6fa":"#080B12");try{if(typeof nbSetThemeMode==="function")nbSetThemeMode(loadTheme());}catch(e2){}try{if(typeof setBars==="function")setBars(t==="light");}catch(e3){}try{if(typeof nbSetNavBarColor==="function")nbSetNavBarColor(t==="light"?"#f4f6fa":"#080B12");}catch(e4){}try{if(typeof nbSetTheme==="function")nbSetTheme(t==="dark");}catch(e5){}return t;}catch(e){return "dark";}}
 function rmThemeLabel(){var p=loadTheme();return p==="light"?"\u0631\u0648\u0634\u0646":p==="dark"?"\u062a\u06cc\u0631\u0647":"\u0633\u06cc\u0633\u062a\u0645";}
 var RM_THEME_MQ=null;
 function rmThemeListen(){try{if(!window.matchMedia||RM_THEME_MQ)return;RM_THEME_MQ=matchMedia("(prefers-color-scheme: light)");var h=function(){if(loadTheme()==="system")rmThemeApply();};if(RM_THEME_MQ.addEventListener)RM_THEME_MQ.addEventListener("change",h);else if(RM_THEME_MQ.addListener)RM_THEME_MQ.addListener(h);}catch(e){}}
@@ -5486,7 +5487,7 @@ var RM_BARS_T=0;
 function rmSyncBars(){
   var now=Date.now();
   if(now-RM_BARS_T<600)return; RM_BARS_T=now; /* 1.1.107 probe-1182d: pageshow+visibilitychange+focus fire together on Recents return — one native call per 600ms window, first call immediate */
-  try{if(typeof setBars==="function")setBars(typeof rmThemeIsLight==="function"?rmThemeIsLight():false);}catch(e){}try{if(typeof nbSetNavBarColor==="function")nbSetNavBarColor((typeof rmThemeIsLight==="function"&&rmThemeIsLight())?"#f4f6fa":"#000000");}catch(e){} /* ITEM #261: nav-bar colour re-asserted on every view change / pageshow / focus / visibilitychange, so a theme change or a Recents return can never leave the old nav colour behind. */
+  try{if(typeof setBars==="function")setBars(typeof rmThemeIsLight==="function"?rmThemeIsLight():false);}catch(e){}try{if(typeof nbSetNavBarColor==="function")nbSetNavBarColor((typeof rmThemeIsLight==="function"&&rmThemeIsLight())?"#f4f6fa":"#080B12");}catch(e){}try{if(typeof nbSetTheme==="function")nbSetTheme(!(typeof rmThemeIsLight==="function"?rmThemeIsLight():false));}catch(e){} /* ITEM #261: nav-bar colour re-asserted on every view change / pageshow / focus / visibilitychange, so a theme change or a Recents return can never leave the old nav colour behind. */
   try{
     var h=0;
     if(typeof nbGetStatusBarHeight==="function")h=nbGetStatusBarHeight()||0;
@@ -8325,7 +8326,7 @@ function bSyncDetailBar(){
   try {
     var meta = document.querySelector('meta[name="theme-color"]');
     if (!meta){ meta = document.createElement("meta"); meta.setAttribute("name", "theme-color"); document.head.appendChild(meta); }
-    var tc=(typeof rmThemeIsLight==="function"&&rmThemeIsLight())?"#f4f6fa":"#000000";
+    var tc=(typeof rmThemeIsLight==="function"&&rmThemeIsLight())?"#f4f6fa":"#080B12";
     if (meta.getAttribute("content") !== tc) meta.setAttribute("content", tc);
   } catch (e){}
 }
@@ -9310,7 +9311,7 @@ function syncContBtn(m){
 function syncDetailBar(){
   try {
     var meta = document.querySelector('meta[name="theme-color"]');
-    var tc2=(typeof rmThemeIsLight==="function"&&rmThemeIsLight())?"#f4f6fa":"#000000";
+    var tc2=(typeof rmThemeIsLight==="function"&&rmThemeIsLight())?"#f4f6fa":"#080B12";
     if (meta && meta.getAttribute("content") !== tc2) meta.setAttribute("content", tc2);
   } catch (e){}
 }
