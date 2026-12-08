@@ -1,9 +1,1 @@
-{
-  "versionCode": 161,
-  "versionName": "1.2.10.19",
-  "apkUrl": "https://github.com/AMIR-KING/roya-media/releases/download/latest/RoyaMedia-1.2.10.19.apk",
-  "sizeMB": "17.7",
-  "apkSha256": "b212fc38597d61012fb30b4c0d89fee8038ba0e621d416741534fea3821f7bbb",
-  "apkSizeBytes": 18511562,
-  "changelog": "🔧 فیکس داک: سایه‌ی داک حذف شد؛ پشت و پایین داک یکدست هم‌رنگ صفحه است"
-}
+{"versionCode": 162, "versionName": "1.2.10.20", "apkUrl": "https://github.com/AMIR-KING/roya-media/releases/download/latest/RoyaMedia-1.2.10.20.apk", "changelog": "🌗 نوار وضعیت در تم روشن درست شد؛ آیکون‌ها تیره و خوانا شدند\n📤 اشتراک‌گذاری برنامه درست شد؛ پنجره سیستم باز می‌شود و خطا پیام می‌دهد\n🔔 مجوز اعلان در اولین اجرا خواسته می‌شود\n🔃 مرتب‌سازی بر اساس سال و IMDb در جستجو درست شد", "sizeMB": "17.7", "apkSha256": "45054accae5548bc0107b593c143c0f2a9e267ed58c466f5922d91d65e423786", "apkSizeBytes": 18511562}
