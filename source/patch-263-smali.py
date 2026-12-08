@@ -130,7 +130,7 @@ methods = '''
     :cond_ap
     const/16 v0, 0x18
 
-    invoke-virtual {v2, v3, v0}, Landroid/view/WindowInsetsController;->setSystemBarsAppearance(II)V
+    invoke-interface {v2, v3, v0}, Landroid/view/WindowInsetsController;->setSystemBarsAppearance(II)V
 
     goto :cond_done
 
@@ -213,7 +213,7 @@ rep("    invoke-direct {p0, v0}, Lcom/RoyaMedia/android/MainActivity;->buildFlas
     "\n"
     "    move-result v0\n"
     "\n"
-    "    invoke-direct {p0, v0}, Lcom/RoyaMedia/android/MainActivity;->applyBars(Z)V\n")
+    "    invoke-virtual {p0, v0}, Lcom/RoyaMedia/android/MainActivity;->applyBars(Z)V\n")
 
 # --- 6. onResume: re-apply bars after syncWindowBg() ---
 rep("    invoke-direct {p0}, Lcom/RoyaMedia/android/MainActivity;->syncWindowBg()V\n"
@@ -226,7 +226,7 @@ rep("    invoke-direct {p0}, Lcom/RoyaMedia/android/MainActivity;->syncWindowBg(
     "\n"
     "    move-result v0\n"
     "\n"
-    "    invoke-direct {p0, v0}, Lcom/RoyaMedia/android/MainActivity;->applyBars(Z)V\n"
+    "    invoke-virtual {p0, v0}, Lcom/RoyaMedia/android/MainActivity;->applyBars(Z)V\n"
     "\n"
     "    .line 2232\n"
     "    invoke-direct {p0}, Lcom/RoyaMedia/android/MainActivity;->resumePendingDownload()V\n")
