@@ -2251,7 +2251,7 @@ html[data-theme="light"] #updDlg .upd-row.t-sec .upd-ico{background:var(--tc)}
     <div class="load-tag txtFade" id="loadTag"><span class="tw" style="--i:0">فیلم&nbsp;</span><span class="tw" style="--i:1">و&nbsp;</span><span class="tw" style="--i:2">سریال،&nbsp;</span><span class="tw" style="--i:3">دنیای&nbsp;</span><span class="tw" style="--i:4">آزادی</span></div>
     <div class="sp-phase txtFade" id="spMsg">در حال آماده‌سازی…</div>
   </div>
-  <div class="ver" id="splashVer">ROYA MEDIA&nbsp;&nbsp;v1.2.10.17</div>
+  <div class="ver" id="splashVer">ROYA MEDIA&nbsp;&nbsp;v1.2.10.18</div>
 </div>
 
 <!-- SB1 (1.2.2 bug #1): solid-black status-bar strip, exactly --sat tall -->
@@ -3020,6 +3020,7 @@ function dnParseItem(it){
      of every page at parse time). The 4-category rule (us/tr/kr/anime,
      #213) lives on server-side in the Worker content-feed classifier +
      rmFeedCategory (feed/notifications only). */
+  if(!isValidMedia(_it))return null; /* ITEM #268: non-movie filter */
   return _it;
 }
 /* ITEM #80: time-sliced map — parse big catalog batches in <=8ms slices so a
@@ -3228,6 +3229,30 @@ function isSpamCatalogItem(fa, en, desc){
   if (/نصب\s*(کنید|نمایید|کن)\b/.test(d) && /(تلگرام|کانال|ویندوز|windows)/i.test(d)) return true;
   return false;
 }
+/* ===== ITEM #268: isValidMedia — non-movie content filter =====
+   An item is NOT a movie/series when: (a) its title/description/poster
+   contains a blocklist keyword (اطلاعیه، به‌روزرسانی، بروزرسانی، آپدیت،
+   نصب کنار نسخه، …), (b) its poster is an announcement poster, or
+   (c) it has NO media signal at all: no year, no genre, no rating and
+   no valid video source. Keywords come from blocklist.json (embedded
+   default below + best-effort fetch at boot, merged over it).
+   Applied at every data entry: rmNormItem, dnParseItem, suParseTitle,
+   rmFeedMergeItems, dnIdbPut/dnIdbRestoreAll, rmRestoreCatCache,
+   rmSaveCatCache, rmRenderFavs, rmRenderHistory. rmPurgeInvalidMedia
+   runs once per app version in rmBoot and removes invalid items already
+   stored in the cache and the user lists. */
+var RM_BLOCKLIST_DEFAULT=["اطلاعیه","به‌روزرسانی","بروزرسانی","به روز رسانی","بروزرسانی","آپدیت","نصب کنار نسخه","نصب نسخه"];
+var RM_BLOCKLIST=RM_BLOCKLIST_DEFAULT.slice();
+var RM_BLOCKLIST_RE=null;
+function rmNormBlockText(s){try{return String(s||"").replace(/[‌‍]/g,"").replace(/\s+/g," ").trim().toLowerCase();}catch(e){return "";}}
+function rmBuildBlocklistRe(list){var parts=[];(list||[]).forEach(function(k){var n=rmNormBlockText(k);if(!n)return;parts.push(n.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/ /g,"\\s*"));});if(!parts.length)return /$^/;return new RegExp(parts.join("|"),"i");}
+function rmBlocklistRe(){if(!RM_BLOCKLIST_RE)RM_BLOCKLIST_RE=rmBuildBlocklistRe(RM_BLOCKLIST);return RM_BLOCKLIST_RE;}
+function rmIsBlockedText(s){var t=rmNormBlockText(s);if(!t)return false;try{return rmBlocklistRe().test(t);}catch(e){return false;}}
+function rmIsAnnouncementPoster(poster){return rmIsBlockedText(poster);}
+function rmHasVideoSource(m){try{var srcs=m.sources||m.source||[];if(Array.isArray(srcs))for(var i=0;i<srcs.length;i++){var u=String((srcs[i]&&(srcs[i].url||srcs[i].src||srcs[i].file))||srcs[i]||"");if(/^https?:\/\//i.test(u)&&(/\.(mp4|mkv|webm|m3u8)(\?|#|$)/i.test(u)||/video|stream|cdn|dl\./i.test(u)))return true;}var v=String(m.video||m.file||m.url||m.streamUrl||"");if(/^https?:\/\//i.test(v))return true;}catch(e){}return false;}
+function isValidMedia(m){if(!m||typeof m!=="object")return false;var title=String(m.fa||m.en||m.title||m.name||"");var desc=String(m.desc||m.descEn||m.overview||"");var poster=String(m.img||m.cover||m.poster||m.image||"");if(rmIsBlockedText(title)||rmIsBlockedText(desc)||rmIsBlockedText(poster))return false;try{if(typeof isSpamCatalogItem==="function"&&isSpamCatalogItem(m.fa||"",m.en||"",desc))return false;}catch(e){}if(rmIsAnnouncementPoster(poster))return false;var hasYear=(+m.year||0)>0;var hasGenre=(Array.isArray(m.genres)&&m.genres.length>0)||!!String(m.genre||"").trim();var hasRate=(+m.rate||+m.vote_average||0)>0;if(!hasYear&&!hasGenre&&!hasRate&&!rmHasVideoSource(m))return false;return true;}
+function rmLoadBlocklist(){try{fetch("blocklist.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("http"+r.status);return r.json();}).then(function(j){if(j&&Array.isArray(j.keywords)&&j.keywords.length){var seen={},merged=RM_BLOCKLIST_DEFAULT.slice();merged.forEach(function(k){seen[rmNormBlockText(k)]=1;});j.keywords.forEach(function(k){var n=rmNormBlockText(k);if(n&&!seen[n]){seen[n]=1;merged.push(k);}});RM_BLOCKLIST=merged;RM_BLOCKLIST_RE=null;}}).catch(function(){});}catch(e){}}
+function rmPurgeInvalidMedia(){var VER_KEY="rellmedia.mediafilter.v1";var cur=0;try{cur=(typeof APP_VER!=="undefined"&&APP_VER)?+APP_VER.code||0:0;}catch(e){}var last=0;try{last=+localStorage.getItem(VER_KEY)||0;}catch(e){}if(cur&&last===cur)return 0;var removed=0;try{var keep=function(list){return list.filter(function(m){if(isValidMedia(m))return true;removed++;return false;});};if(Array.isArray(RM_MOVIES))RM_MOVIES=keep(RM_MOVIES);if(Array.isArray(RM_SERIES))RM_SERIES=keep(RM_SERIES);var byId={};RM_ALL.length=0;(RM_MOVIES.concat(RM_SERIES)).forEach(function(m){if(!m||!m.id)return;if(!byId[m.id])RM_ALL.push(m);byId[m.id]=m;});RM_BY_ID=byId;RM_ALL_VER++;var favs=loadFavs();Object.keys(favs).forEach(function(id){var m=rmById(id);if(m&&!isValidMedia(m)){delete favs[id];removed++;}});saveFavs(favs);var wl=loadWatchlist().filter(function(id){var m=rmByIdAny(id);if(m&&!isValidMedia(m)){removed++;return false;}return true;});saveWatchlist(wl);var hist=loadHistoryIds().filter(function(id){var m=rmById(id);if(m&&!isValidMedia(m)){removed++;return false;}return true;});saveHistoryIds(hist);try{dnIdbOpen(function(db){if(!db)return;try{var st=db.transaction("titles","readwrite").objectStore("titles");var rq=st.getAll();rq.onsuccess=function(){(rq.result||[]).forEach(function(it){if(!isValidMedia(it)){try{st.delete(it.id);}catch(e){}}});};}catch(e){}});}catch(e){}try{rmSaveCatCache();}catch(e){}}catch(e){}try{localStorage.setItem(VER_KEY,String(cur));}catch(e){}return removed;}
 function isBlockedId(id){
   try { if (typeof loadBlocked === "function") return !!loadBlocked()[id]; } catch (e) {}
   return false;
@@ -3587,6 +3612,7 @@ function dnIdbOpen(cb){
 }
 function dnIdbPut(item){
   if (!item || !item.id) return;
+  if(!isValidMedia(item))return; /* ITEM #268: never cache a non-movie item */
   dnIdbOpen(function(db){ if (!db) return; try { db.transaction("titles", "readwrite").objectStore("titles").put(item); } catch (e) {} });
 }
 function dnIdbRestoreAll(onItems, onDone){
@@ -3595,7 +3621,7 @@ function dnIdbRestoreAll(onItems, onDone){
     try {
       var rq = db.transaction("titles", "readonly").objectStore("titles").getAll();
       rq.onsuccess = function(){
-        var list = rq.result || [];
+        var list = (rq.result || []).filter(isValidMedia); /* ITEM #268: drop cached non-movie items */
         list.sort(function(a, b){ return (a.seq || 0) - (b.seq || 0); });
         if (typeof onItems === "function") onItems(list);
         if (typeof onDone === "function") onDone(true);
@@ -3705,11 +3731,13 @@ function suParseTitle(t){
   var rate = parseFloat(t.score) || 0; if (!(rate > 0 && rate <= 10)) rate = 0;
   var genres = Array.isArray(t.genres) ? t.genres.map(function(g){ return dnMapGenre(typeof g === "object" ? (g.name || "") : String(g || "")); }).filter(Boolean) : [];
   var img = suImgOf(t, "poster"); if (!img) return null;
-  return { id: "s" + t.id, suId: t.id, suSlug: t.slug || "", src: "su", type: type,
+  var _m = { id: "s" + t.id, suId: t.id, suSlug: t.slug || "", src: "su", type: type,
     anime: false, uRate: 0, seq: dnNextSeq(), fa: t.name, en: t.name, year: year, rate: rate,
     genre: genres[0] || "", genres: genres, dur: t.runtime ? (t.runtime + " min") : "", durEn: t.runtime ? (t.runtime + " min") : "",
     dub: "sub", img: img, cover: suImgOf(t, "cover") || img, desc: String(t.plot || ""), descEn: "",
     sources: [], subs: [], trailer: "", trailers: [], crew: { country: "" }, page: "" };
+  if(!isValidMedia(_m))return null; /* ITEM #268: non-movie filter */
+  return _m;
 }
 function suTitleKey(m){
   var t = dnLatNum(String(m.en || m.fa || "")).toLowerCase().replace(/[‌‍]/g, "").replace(/\s+/g, " ").replace(/[^a-z0-9\u0600-\u06ff ]/g, "").trim();
@@ -4107,7 +4135,7 @@ var USERRATES_KEY="rm_userrates";
 var SRSTYLE_KEY="rellmedia.searchstyle.v1";
 var UPD_SHOWN_KEY="rellmedia-upd-shown-v1";
 var GH_ETAG_KEY="rellmedia-gh-etag";
-var APP_VER = { code: 159, name: "1.2.10.17" };
+var APP_VER = { code: 160, name: "1.2.10.18" };
 function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function lsSetRaw(k,v){try{localStorage.setItem(k,v);return true;}catch(e){return false;}}
 function lsDel(k){try{localStorage.removeItem(k);}catch(e){}}
@@ -4383,9 +4411,12 @@ function rmNormDNLocal(it){
     crew:{country:country},page:it.page||""};
 }
 function rmNormItem(raw,src){
-  if(src==="su")return rmNormSU(raw);
-  try{if(typeof dnParseItem==="function"){var n=dnParseItem(raw);if(n)return n;}}catch(e){}
-  return rmNormDNLocal(raw);
+  var out=null;
+  if(src==="su")out=rmNormSU(raw);
+  else{try{if(typeof dnParseItem==="function"){var n=dnParseItem(raw);if(n)out=n;}}catch(e){} if(!out){try{out=rmNormDNLocal(raw);}catch(e){}}}
+  if(!out)return null;
+  if(!isValidMedia(out))return null; /* ITEM #268: non-movie filter */
+  return out;
 }
 function rmNormSU(it){
   if(!it||typeof it!=="object")return null;
@@ -4550,8 +4581,8 @@ function rmRestoreCatCache(){
   var c=null;try{c=loadCatCacheMeta();}catch(e){}
   if(!c||!Array.isArray(c.movies)||!Array.isArray(c.series))return false;
   if(!c.movies.length&&!c.series.length)return false;
-  RM_MOVIES=rmSortAmericanFirst(rmDedupe(c.movies.filter(Boolean)));
-  RM_SERIES=rmSortAmericanFirst(rmDedupe(c.series.filter(Boolean)));
+  RM_MOVIES=rmSortAmericanFirst(rmDedupe(c.movies.filter(Boolean).filter(isValidMedia))); /* ITEM #268 */
+  RM_SERIES=rmSortAmericanFirst(rmDedupe(c.series.filter(Boolean).filter(isValidMedia))); /* ITEM #268 */
   rmIndex(RM_MOVIES);rmIndex(RM_SERIES);
   RM_LOADED=true;
   return true;
@@ -4559,7 +4590,7 @@ function rmRestoreCatCache(){
 var RM_CAT_SAVE_T=null;
 function rmSaveCatCache(){ /* ITEM #80: debounce + idle-time write — the catalog JSON is multi-MB; stringify+setItem blocks the main thread (100ms+ in harness, seconds at 30k items). Coalesce the boot saves (rmLoadHome + refresh + pages 4-10) into ONE write when the thread is idle (5s cap). */
   if(RM_CAT_SAVE_T)return;
-  var run=function(){ RM_CAT_SAVE_T=null; try{rmSyncCapCatalog();saveCatCacheMeta({t:Date.now(),movies:RM_MOVIES,series:RM_SERIES});}catch(e){} };
+  var run=function(){ RM_CAT_SAVE_T=null; try{rmSyncCapCatalog();saveCatCacheMeta({t:Date.now(),movies:RM_MOVIES.filter(isValidMedia),series:RM_SERIES.filter(isValidMedia)});}catch(e){} }; /* ITEM #268: never persist a non-movie item */
   if(window.requestIdleCallback){ RM_CAT_SAVE_T=1; requestIdleCallback(function(){ run(); },{timeout:5000}); }
   else RM_CAT_SAVE_T=setTimeout(run,1500);
 }
@@ -4931,6 +4962,7 @@ function rmFeedMergeItems(feedItems){
   var byCat={us:[],tr:[],kr:[],anime:[]};
   feedItems.forEach(function(f){
     if(!f||f.dnId==null)return;
+    if(rmIsBlockedText(String(f.fa||"")+" "+String(f.en||""))||rmIsBlockedText(String(f.poster||f.cover||"")))return; /* ITEM #268: spam feed item never merges */
     var reason=String(f.reason||"");
     var cat=String(f.category||"");
     var m=null;try{m=rmById("d"+f.dnId)||rmByIdAny(String(f.dnId));}catch(e){m=null;}
@@ -4950,7 +4982,7 @@ function rmFeedMergeItems(feedItems){
       if(String(f.kind||"")==="anime")m.anime=true;
     }else{
       m=rmFeedBuildItem(f);
-      if(!m)return;
+      if(!m||!isValidMedia(m))return; /* ITEM #268: non-movie feed item never merges */
       rmIndex([m]);
       if(m.type==="serie")RM_SERIES.unshift(m);else RM_MOVIES.unshift(m);
       try{if(typeof dnIdbPut==="function")dnIdbPut(m);}catch(e){}
@@ -7318,13 +7350,13 @@ function rmRenderFavs(){
   var sec199=document.getElementById("view-favs"),top199=sec199?sec199.scrollTop:0; /* ITEM #199: a fav/watchlist change rebuilds the grids — the user keeps their scroll */
   var chip=$("#favCountChip");
   if(chip){chip.hidden=!ids.length;$("#favCountN").textContent=latNum(ids.length);}
-  var favItems=ids.map(rmById).filter(Boolean);
+  var favItems=ids.map(rmById).filter(Boolean).filter(isValidMedia); /* ITEM #268 */
   rmFavMetaBackfill(favItems); /* ITEM #178: backfill year/type from the catalog */
   var fg=$("#favGrid"),fe=$("#favEmpty");
   RM_FAVS_ALL=favItems;RM_FAVS_PAGE.fav={rendered:Math.min(30,favItems.length),done:favItems.length<=30,appending:false}; /* ITEM #199: first page only — the rest appends on scroll */
   if(fg){fg.innerHTML=favItems.slice(0,30).map(function(m,i){return rmCardHTML(rmFavCardItem(m),{i:i,favHeart:m.id});}).join("");rmWirePosters(fg);fg.hidden=!favItems.length;} /* ITEM #178: shared .card, not the separate .gcard */
   if(fe)fe.hidden=favItems.length>0;
-  var wl=loadWatchlist().map(rmByIdAny).filter(Boolean);
+  var wl=loadWatchlist().map(rmByIdAny).filter(Boolean).filter(isValidMedia); /* ITEM #268 */
   var wg=$("#wlGrid"),we=$("#wlEmpty");
   if(wg){wg.innerHTML=wl.map(function(m){return rmFavGridCardHTML(m,null);}).join("");rmWirePosters(wg);wg.hidden=!wl.length;}
   if(we)we.hidden=wl.length>0;
@@ -7347,7 +7379,7 @@ function rmRenderFavs(){
 function rmRenderHistory(){
   var host=$("#favHistoryGrid");if(!host)return;
   var ids=loadHistoryIds();
-  var items=ids.map(rmById).filter(Boolean);
+  var items=ids.map(rmById).filter(Boolean).filter(isValidMedia); /* ITEM #268 */
   RM_FAVS_HIST_ALL=items;RM_FAVS_PAGE.hist={rendered:Math.min(30,items.length),done:items.length<=30,appending:false}; /* ITEM #199: first page only — the rest appends on scroll */
   rmFillGrid(host,items.slice(0,30));
   var c=$("#favHistCount");if(c)c.textContent=items.length?latNum(items.length)+" عنوان":"";
@@ -8151,6 +8183,8 @@ function rmBoot(){
      the page, so rmBoot (and this) does not run there. */
   rmPlaySplash(true);
   rmRestoreCatCache(); /* RF1: cached catalog renders instantly, before any network */
+  try{rmLoadBlocklist();}catch(e){} /* ITEM #268: refresh keywords from blocklist.json */
+  try{rmPurgeInvalidMedia();}catch(e){} /* ITEM #268: once per version, purge stored non-movie items */
   rmRenderHome();
   refreshContent(); /* RF1: background refresh after first paint (cache-first) */
   rmSyncSchedule(); /* ITEM #103: 15-min interval ContentSync (entry is covered by refreshContent above; returns trigger via visibilitychange) */
