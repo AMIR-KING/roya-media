@@ -1,1 +1,9 @@
-{"apkSha256":"66153539b4a707f269729ce75ea0d726eeaa8d933260967e6b1fee3c365b59ca","apkSizeBytes":18507399,"apkUrl":"https://github.com/AMIR-KING/roya-media/releases/download/latest/RoyaMedia-1.2.10.17.apk","changelog":"🔧 حسابرسی RellNative: setNavBarColor، اصلاح اشتراک‌گذاری و لیست مرورگرها","sizeMB":"17.7","versionCode":159,"versionName":"1.2.10.17"}
+{
+  "apkSha256": "d7916fa1538a808d7a6a84f33e50f4a2c5f25a386c3632ca5620bfd5e1dbf389",
+  "apkSizeBytes": 18511562,
+  "apkUrl": "https://github.com/AMIR-KING/roya-media/releases/download/latest/RoyaMedia-1.2.10.18.apk",
+  "changelog": "🔧 فیلتر محتوای غیرفیلم: اطلاعیه و به‌روزرسانی دیگر در لیست فیلم‌ها دیده نمی‌شود",
+  "sizeMB": "17.7",
+  "versionCode": 160,
+  "versionName": "1.2.10.18"
+}
