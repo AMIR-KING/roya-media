@@ -283,7 +283,7 @@ html,body,#app,#views{background:var(--bg) !important;-webkit-backface-visibilit
 .dlpage-head p{margin:2px 0 0;color:var(--muted);font-size:13px}
 .dlpage-head .btn-line{margin-inline-start:auto}
 /* dock — UNTOUCHED (1.1.107 values verbatim) */
-.dock{position:fixed;bottom:calc(var(--dockOff) + var(--sab));left:12px;right:12px;max-width:calc(100% - 24px);margin-inline:auto;z-index:55;display:flex;justify-content:space-around;font-size:11px;padding:6px;border-radius:28px;background:var(--dockBg);border:1px solid var(--line);box-shadow:var(--sh);transform:translateZ(0);backface-visibility:hidden;--tabColor:#0a84ff} /* ITEM #133: --tabColor default = home blue; rmMoveLens() updates it per tab */
+.dock{position:fixed;bottom:calc(var(--dockOff) + var(--sab));left:12px;right:12px;max-width:calc(100% - 24px);margin-inline:auto;z-index:55;display:flex;justify-content:space-around;font-size:11px;padding:6px;border-radius:28px;background:var(--dockBg);border:1px solid var(--line);box-shadow:none;transform:translateZ(0);backface-visibility:hidden;--tabColor:#0a84ff} /* ITEM #269 (2026-12-08): dock shadow removed -- the preview's after-state is a clean dock, only the capsule carries its own bg; the old var(--sh) was 0 6px 18px rgba(0,0,0,.45) in dark theme, a dark halo below/behind the dock. Nothing extra behind or below the dock now. */ /* ITEM #133: --tabColor default = home blue; rmMoveLens() updates it per tab */
 .dock::after{content:"";position:absolute;top:100%;left:0;right:0;height:calc(var(--dockOff) + var(--sab) + 48px);background:var(--bg);pointer-events:none} /* ITEM #261 (2026-12-08): gap fill is PAGE bg (var(--bg)) and now 48px taller than the dock gap — env(safe-area-inset-bottom) reports 0 in the WebView on this device, so the old +1px fill stopped at the dock gap and the native gesture band below it showed white. The extra 48px covers the whole gesture band; the dock capsule itself is untouched (only the capsule carries --dockBg). */
 .tab{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px;font-size:11px;font-weight:700;color:#fff;min-height:var(--dockH);border-radius:20px;transition:color .3s cubic-bezier(.34,1.4,.64,1),transform .12s ease-out} /* ITEM #186: transform added so the dock press-shrink animates (colour transition untouched) */ /* ITEM #81: dock icons style 4 «شیشه‌ای مایع» (roya-dock-icons-preview.html) — ALL tabs white; the glass DISC (not the tab) carries the fill */
 .tab.on{color:#fff;background:transparent;box-shadow:none}
@@ -2251,7 +2251,7 @@ html[data-theme="light"] #updDlg .upd-row.t-sec .upd-ico{background:var(--tc)}
     <div class="load-tag txtFade" id="loadTag"><span class="tw" style="--i:0">فیلم&nbsp;</span><span class="tw" style="--i:1">و&nbsp;</span><span class="tw" style="--i:2">سریال،&nbsp;</span><span class="tw" style="--i:3">دنیای&nbsp;</span><span class="tw" style="--i:4">آزادی</span></div>
     <div class="sp-phase txtFade" id="spMsg">در حال آماده‌سازی…</div>
   </div>
-  <div class="ver" id="splashVer">ROYA MEDIA&nbsp;&nbsp;v1.2.10.18</div>
+  <div class="ver" id="splashVer">ROYA MEDIA&nbsp;&nbsp;v1.2.10.19</div>
 </div>
 
 <!-- SB1 (1.2.2 bug #1): solid-black status-bar strip, exactly --sat tall -->
@@ -4135,7 +4135,7 @@ var USERRATES_KEY="rm_userrates";
 var SRSTYLE_KEY="rellmedia.searchstyle.v1";
 var UPD_SHOWN_KEY="rellmedia-upd-shown-v1";
 var GH_ETAG_KEY="rellmedia-gh-etag";
-var APP_VER = { code: 160, name: "1.2.10.18" };
+var APP_VER = { code: 161, name: "1.2.10.19" };
 function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function lsSetRaw(k,v){try{localStorage.setItem(k,v);return true;}catch(e){return false;}}
 function lsDel(k){try{localStorage.removeItem(k);}catch(e){}}
