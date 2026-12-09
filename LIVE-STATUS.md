@@ -31,4 +31,11 @@
 | 20:05 | ✅ Re-verified — widegate 79/79 OK (0 FAIL, 0 WARN), DEXGATE 57/2/5 (same known false positives), shipped HTML byte-identical to tree, #319 probe all pass except A22 (HTML differs from .31-test — expected) |
 | 20:10 | ✅ FIXED + DELIVERED — new test APK + merged HTML + MainActivity.smali links sent to user |
 
-**Next:** user tests on his phone — first: trailer/online tap (no rotation flicker before playback), Downloads card steady height, ONE logo on launch, posters instant on 2nd entry; then report each item's result (works / broken) for the next build.
+| 20:13 | 🚨 CRASH ON LAUNCH on user's phone — `IncompatibleClassChangeError: Found interface android.window.SplashScreen, but class was expected` at MainActivity.onCreate:2038; app cannot start (user: «نمیشه هر بار کرش کنه») |
+| 20:15 | 🔍 Root cause confirmed in shipped smali — #334's new `MainActivity$SplashExitListener` calls `setOnExitAnimationListener` with `invoke-virtual`, but `android.window.SplashScreen` is an INTERFACE (Android 12+), not a class; ART throws exactly this error. The dexdump gate MISSED it — it checks invoke object-register types, not invoke-virtual-vs-interface correctness |
+| 20:16 | 🔧 Fix — ONE instruction in fresh tree work-1210-201 (fresh decode of the shipped APK, SHA verified `16719471…`): `invoke-virtual` → `invoke-interface` on the `setOnExitAnimationListener` call; listener kept, rest of #334 untouched. NEW gate `ifacegate.py` — invoke-kind vs class/interface check (184,079 invokes scanned; negative control flags exactly the crash on the broken dex, 0 FAIL on the fixed dex) |
+| 20:20 | ✅ REBUILT same version 1.2.10.32-test / vc175 — 17,098,600 bytes, SHA-256 `e25d537a…`, badging 175, V2+V3 signed, unzip clean |
+| 20:26 | ✅ Re-verified on the SHIPPED APK — dexdump of shipped dex confirms `invoke-interface` (opcode 0x72) in `onCreate`; DEXGATE 57/2/5 (same 5 known false positives), widegate 79/79 OK, ifacegate 0 FAIL; probes 331 15/15, 333 12/12, 334 22/22, 336 21/21 (entry 2: ZERO poster network fetches), 340 25/25; 257 PASS, 251 same 20 baseline; shipped HTML byte-identical to tree (SHA `d6c493e0…`) |
+| 20:27 | ✅ FIXED + DELIVERED — new test APK + merged HTML + MainActivity.smali links sent to user |
+
+**Next:** user tests on his phone — FIRST: the app must LAUNCH with no crash and ONE logo; then trailer/online tap (no rotation flicker before playback), Downloads card steady height, posters instant on 2nd entry; report each item's result (works / broken) for the next build.
