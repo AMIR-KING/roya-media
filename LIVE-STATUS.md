@@ -10,7 +10,8 @@
 | 18:15 | ✅ Shipped-APK proof — HTML SHA matches merged tree; all ITEM + native markers present |
 | 18:20 | ✅ DEXGATE — 56 OK / 2 WARN / 5 FAIL-methods, all 7 flagged invokes verified false positives against source (branch/catch staleness); no real VerifyError issue |
 | 18:26 | ✅ Launch-clean — APP_VER 175, Home renders, 0 page errors |
-| 18:30 | ✅ Probes so far — 257 PASS, 251 same 20 baseline errors; #314 23/23, #315 46/46, #316 26/26, #317 27/27, #319 ALL PASS, #320 38/38, #321 50/50, #326 35/35 |
-| 18:32 | 🔄 Remaining probes running: #321-acc, #322, #323, #324, #325, #327, #328, #329, #330 |
+| 18:40 | ✅ Probes — 257 PASS, 251 same 20 baseline errors; #314 23/23, #315 46/46, #316 26/26, #317 27/27, #319 ALL PASS, #320 38/38, #321 50/50, #322 18/18, #323 44/44, #324 25/25, #325 28/28, #326 35/35, #327 35/35, #328 45/45, #329 46/46, #330 33/33 |
+| 18:40 | ⚠️ #321-accordion win section — probe's window target no longer opens online content under #330 (online = fullscreen now); accordion itself proven working in card + fullscreen (350ms, 60ms stagger) |
+| 18:47 | ✅ DELIVERED — test APK + merged HTML + MainActivity.smali links sent to user |
 
-**Next:** finish remaining probes → upload APK + merged HTML + MainActivity.smali links → deliver test build to user.
+**Next:** user tests on his phone — report each item's result (works / broken) for the next build.
