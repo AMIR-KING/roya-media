@@ -20,5 +20,15 @@
 | 19:06 | ✅ REBUILT same version 1.2.10.32-test / vc175 — 17,094,429 bytes, SHA-256 `056330c1…`, badging 175, V2+V3 signed, unzip clean |
 | 19:08 | ✅ Re-verified — widegate 78/78 OK (0 FAIL, 0 WARN), DEXGATE same 56/2/5 (known false positives), launch-clean APP_VER 175 + 0 page errors, probe-257 PASS, probe-251 same 20 baseline, #319 ALL PASS, fresh-decode proof (HTML SHA matches, fix present in shipped smali) |
 | 19:10 | ✅ FIXED + DELIVERED — fixed test APK + merged HTML + MainActivity.smali links sent to user |
+| 19:15 | 🐛 #331 reported — trailer tap rotates the whole page before the trailer is ready (user video); 19:17 scope extended to online playback too — a REGRESSION in .32-test |
+| 19:21 | 🐛 #333 reported — Downloads card stretches/jumps on every progress tick (speed/ETA rows appear/disappear) |
+| 19:25 | #334 ordered — remove the system splash logo (double logo on launch) |
+| 19:38 | 🐛 #336 reported — posters reload from scratch on every app entry |
+| 19:47–19:48 | #340 ordered — remove 3 Settings texts + the whole «حالت کم‌مصرف» card |
+| 20:05 | 🔧 Fix batch applied in fresh tree work-1210-195 (fresh decode of the fixed APK) — #331 portrait-first prep, rotate/launch only on playback start; #333 speed/ETA rows always rendered while active; #334 transparent system splash + instant exit listener, HTML logo opaque from frame 1; #336 already-painted guard + rail warm + curtain-once-per-install + native host canonicalisation; #340 three texts + low-data card removed (behaviour kept) |
+| 20:05 | ✅ Probes — 331 15/15, 333 12/12, 334 22/22, 336 21/21 (entry 2: ZERO poster network fetches), 340 25/25; 257 PASS, 251 same 20 baseline |
+| 20:05 | ✅ REBUILT same version 1.2.10.32-test / vc175 — 17,098,600 bytes, SHA-256 `16719471…`, badging 175, V2+V3 signed, unzip clean |
+| 20:05 | ✅ Re-verified — widegate 79/79 OK (0 FAIL, 0 WARN), DEXGATE 57/2/5 (same known false positives), shipped HTML byte-identical to tree, #319 probe all pass except A22 (HTML differs from .31-test — expected) |
+| 20:10 | ✅ FIXED + DELIVERED — new test APK + merged HTML + MainActivity.smali links sent to user |
 
-**Next:** user tests on his phone — first: app launches + posters load via the cache; then report each item's result (works / broken) for the next build.
+**Next:** user tests on his phone — first: trailer/online tap (no rotation flicker before playback), Downloads card steady height, ONE logo on launch, posters instant on 2nd entry; then report each item's result (works / broken) for the next build.
