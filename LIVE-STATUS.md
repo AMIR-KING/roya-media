@@ -1,4 +1,4 @@
-# Roya Media — LIVE STATUS (1.2.10.32-test / vc175)
+# Roya Media — LIVE STATUS (1.2.10.33-test / vc176)
 
 > Test build only — NOT published to `latest`. Updated live during the build.
 
@@ -47,3 +47,8 @@
 | 20:41 | ✅ FIXED + DELIVERED — new test APK + merged HTML + MainActivity.smali links sent to user |
 
 **Next:** user tests on his phone — FIRST: the app must LAUNCH with no crash and ONE logo; then trailer/online tap (no rotation flicker before playback), Downloads card steady height, posters instant on 2nd entry; report each item's result (works / broken) for the next build.
+
+| 20:44 | 🆕 User ordered the NEW test version («نسخه جدید رو بساز») — 1.2.10.33-test / vc176 |
+| 20:47 | 🔧 Build started — fresh tree work-1210-203 (fresh decode of the crash-fixed .32-test APK, SHA verified `227f7104…`, HTML `d6c493e0…`, SplashExitListener absent) |
+| 20:48 | ✅ All 6 preps merged: #332 sheet removed, #337 share card (QR + real gallery save/share), #335 seasons Neon, #338 downloads Neon + top gradient bar removed, #339 buttons Neon one-card, #341 Neon border on all cards — merged HTML SHA `4efad880…`, node --check 8/8 |
+| 20:49 | 🔨 Building — apktool + zipalign + sign (same keystore) |
