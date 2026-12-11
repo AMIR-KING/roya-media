@@ -13,3 +13,4 @@
 | 14:15 | ✅ Old Android asset deleted — RoyaMedia-1.2.10.128.apk gone (HTTP 204); Windows exe KEPT |
 | 14:15 | ✅ jsDelivr purged once — app-version.json: purge error Remote end closed connection without response |
 | 14:15 | ✅ LIVE — raw/jsDelivr app-version = {"raw": {"vc": 282, "name": "1.2.10.135", "sha": "7df5d745"}, "jsdelivr": {"vc": 282, "name": "1.2.10.135", "sha": "7df5d745"}}; release assets = ['Roya-Media-Windows-Setup-1.2.6.exe', 'RoyaMedia-1.2.10.135.apk'] |
+| 14:16 | ✅ PUBLISHED — Roya Media 1.2.10.135 / vc282 is the new live release |
