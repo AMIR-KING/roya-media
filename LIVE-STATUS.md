@@ -10,3 +10,4 @@
 | 12:38 | ✅ Release renamed — `latest` name = 1.2.10.128, body EMPTY (HTTP 200) |
 | 12:38 | ✅ APK + app-version.json uploaded IN PARALLEL — asset id 864586579 (17644088 B), app-version.json commit `2c2755d3` vc274 |
 | 12:38 | ✅ Asset verified byte-for-byte — downloaded 17644088 B SHA `6061cd8c…` match=True |
+| 12:38 | ✅ Old Android asset deleted — RoyaMedia-1.2.10.80-test.apk gone (HTTP 204); Windows exe 1.2.6 KEPT |
