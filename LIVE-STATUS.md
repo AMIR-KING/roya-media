@@ -9,3 +9,4 @@
 | 12:38 | ✅ Gates green — audit-smali-registers PASS (3 files), ifacegate 184552 invokes 0 FAIL, DEXGATE OK=4 FAIL=0, widegate OK=5 FAIL=0 (caches cleared) |
 | 12:38 | ✅ Release renamed — `latest` name = 1.2.10.128, body EMPTY (HTTP 200) |
 | 12:38 | ✅ APK + app-version.json uploaded IN PARALLEL — asset id 864586579 (17644088 B), app-version.json commit `2c2755d3` vc274 |
+| 12:38 | ✅ Asset verified byte-for-byte — downloaded 17644088 B SHA `6061cd8c…` match=True |
