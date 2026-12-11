@@ -8,3 +8,4 @@
 | 12:38 | ✅ Build verified — release 1.2.10.128/vc274 patch-only from .128-test tree 415→416 (version markers only), APK 17,644,088 B, SHA `6061cd8c…`, badging 274/1.2.10.128, V2+V3, unzip OK, shipped HTML = tree, web-version 274, dex identical .128-test |
 | 12:38 | ✅ Gates green — audit-smali-registers PASS (3 files), ifacegate 184552 invokes 0 FAIL, DEXGATE OK=4 FAIL=0, widegate OK=5 FAIL=0 (caches cleared) |
 | 12:38 | ✅ Release renamed — `latest` name = 1.2.10.128, body EMPTY (HTTP 200) |
+| 12:38 | ✅ APK + app-version.json uploaded IN PARALLEL — asset id 864586579 (17644088 B), app-version.json commit `2c2755d3` vc274 |
