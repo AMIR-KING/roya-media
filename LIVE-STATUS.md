@@ -12,3 +12,4 @@
 | 12:38 | ✅ Asset verified byte-for-byte — downloaded 17644088 B SHA `6061cd8c…` match=True |
 | 12:38 | ✅ Old Android asset deleted — RoyaMedia-1.2.10.80-test.apk gone (HTTP 204); Windows exe 1.2.6 KEPT |
 | 12:38 | ✅ jsDelivr purged once — app-version.json: purge error Remote end closed connection without response |
+| 12:38 | ✅ LIVE — raw/jsDelivr app-version = {"raw": {"vc": 274, "name": "1.2.10.128", "sha": "6061cd8c"}, "jsdelivr": {"vc": 274, "name": "1.2.10.128", "sha": "6061cd8c"}}; release assets = ['Roya-Media-Windows-Setup-1.2.6.exe', 'RoyaMedia-1.2.10.128.apk'] |
