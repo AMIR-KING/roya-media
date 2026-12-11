@@ -9,3 +9,4 @@
 | 14:15 | ✅ Per-feature probes both themes 0 errors + gates — ifacegate 184554 invokes 0 FAIL, dex identical .135-test (gates passed there) |
 | 14:15 | ✅ Release renamed — `latest` name = 1.2.10.135, body EMPTY (HTTP 200) |
 | 14:15 | ✅ APK + app-version.json uploaded IN PARALLEL — asset id 864933630 (17639992 B), app-version.json commit `415f3ac9` vc282 |
+| 14:15 | ✅ Asset verified byte-for-byte — downloaded 17639992 B SHA `7df5d745…` match=True |
