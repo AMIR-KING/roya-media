@@ -11,3 +11,4 @@
 | 14:15 | ✅ APK + app-version.json uploaded IN PARALLEL — asset id 864933630 (17639992 B), app-version.json commit `415f3ac9` vc282 |
 | 14:15 | ✅ Asset verified byte-for-byte — downloaded 17639992 B SHA `7df5d745…` match=True |
 | 14:15 | ✅ Old Android asset deleted — RoyaMedia-1.2.10.128.apk gone (HTTP 204); Windows exe KEPT |
+| 14:15 | ✅ jsDelivr purged once — app-version.json: purge error Remote end closed connection without response |
