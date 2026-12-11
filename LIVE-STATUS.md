@@ -8,3 +8,4 @@
 | 14:15 | ✅ Build verified — release 1.2.10.135/vc282 patch-only from .135-test tree 423→424, APK 17,639,992 B, SHA `7df5d745…`, badging 282/1.2.10.135, V2+V3, unzip OK, shipped HTML = tree, web-version 282, dex identical .135-test |
 | 14:15 | ✅ Per-feature probes both themes 0 errors + gates — ifacegate 184554 invokes 0 FAIL, dex identical .135-test (gates passed there) |
 | 14:15 | ✅ Release renamed — `latest` name = 1.2.10.135, body EMPTY (HTTP 200) |
+| 14:15 | ✅ APK + app-version.json uploaded IN PARALLEL — asset id 864933630 (17639992 B), app-version.json commit `415f3ac9` vc282 |
