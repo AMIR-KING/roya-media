@@ -6,3 +6,4 @@
 |---|---|
 | 14:15 | Publish started — user order «نسخه تست 135 رو ریلیز کن تو گیت هاب بازم میگم هر قابلیت رو تست کن بعدش ریلیز کن» |
 | 14:15 | ✅ Build verified — release 1.2.10.135/vc282 patch-only from .135-test tree 423→424, APK 17,639,992 B, SHA `7df5d745…`, badging 282/1.2.10.135, V2+V3, unzip OK, shipped HTML = tree, web-version 282, dex identical .135-test |
+| 14:15 | ✅ Per-feature probes both themes 0 errors + gates — ifacegate 184554 invokes 0 FAIL, dex identical .135-test (gates passed there) |
