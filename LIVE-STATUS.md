@@ -1,5 +1,3 @@
-# Roya Media publish status
+# LIVE STATUS
 
-- Version: 1.2.10.137 (vc571)
-- Stage: DONE - 1.2.10.137 vc571 live, raw manifest + worker verified, asset byte-for-byte match
-- Purpose: test in-app update download (same content as 1.2.10.136)
+DONE - Roya Media 1.2.10.139 / vc574 release published and verified byte-for-byte.
