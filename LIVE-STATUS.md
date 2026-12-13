@@ -1,5 +1,5 @@
 # Roya Media publish status
 
 - Version: 1.2.10.137 (vc571)
-- Stage: BUILD OK vc571 - publishing to GitHub
+- Stage: DONE - 1.2.10.137 vc571 live, raw manifest + worker verified, asset byte-for-byte match
 - Purpose: test in-app update download (same content as 1.2.10.136)
