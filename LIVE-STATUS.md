@@ -1,7 +1,4 @@
-# Roya Media — Live Status
-- ✅ 1.2.10.213/vc648 published (one real version, no fake)
-- 🌑 Launch status-bar blink fixed (mg903)
-- 🖼️ Hero poster progressive HQ (mg904)
-- 🚀 Old version jumps directly to newest via update sheet
-- 🫥 Update sheet hides after download until installer (mg905)
-- Manifest = 213/vc648 exact; /download serves RoyaMedia-1.2.10.213.apk
+# LIVE-STATUS
+
+- 1.2.10.215/vc650 published: blue top strip (rf-bar) removed mg906; installer false-error fix + 0pct candidate watchdog mg907.
+- Manifest vc650, one latest release, Windows asset preserved, FCM sent=1.
