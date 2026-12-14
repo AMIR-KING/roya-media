@@ -1,6 +1,6 @@
 # Roya Media - LIVE STATUS
 
-## mg862: 1.2.10.169/vc604 loading banner gradient, fake 1.2.10.170/vc605
+## mg863: 1.2.10.171/vc606 whatsnew blue OK + iOS concept icons, fake 1.2.10.172/vc607
 
-- Stage: published 169/170 verified; queued: bashe button blue + colorful concept changelog icons
-- Items: loading name banner style5 flowing gradient pick exact, slogan+reel icon off.
+- Stage: patching
+- Items: whatsnew OK button system blue, changelog icons colorful iOS per-concept.
