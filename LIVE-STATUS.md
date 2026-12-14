@@ -1,9 +1,7 @@
-# Roya Media - LIVE STATUS
+# LIVE STATUS
 
-## mg895: 1.2.10.206/vc641 direct + fake 1.2.10.207/vc642
-
-- Stage: DONE published, manifest vc642 raw+Worker verified, FCM sent=1, Windows asset preserved, one latest release
-- Item: About Telegram channel card kept visible, disabled, description «به زودی», tap toast only, no t.me navigation
-- Probe895 PASS both themes; ifacegate/invokegate 185393 invokes 0 FAIL; dex byte-identical to 205
-- 206: 16030202 B sha256 431b4f2d...e8fa; 207: 16046586 B sha256 97aa4765...3292
-- Phone proof owed
+- 1.2.10.210/vc645 REAL version published (no fake updates rule): mg896 sheet dismiss snooze24h + fresh once, mg897 Home starts at top, mg898 download-loop latch (done vc never re-downloads, installer once).
+- Manifest = 210/vc645 exactly. Fake 209 asset removed.
+- Gates: ifacegate/invokegate 185393 invokes 0 FAIL, register PASS, dex identical to 207 (JS only).
+- Probes: 896 PASS (backdrop close no reopen, manual opens, fresh once, higher vc offers), 897 PASS (home scrollTop 0 on return), 898 rotate/download blocked after done.
+- Phone proof owed.
