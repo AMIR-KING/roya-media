@@ -1,8 +1,8 @@
 # Roya Media - LIVE STATUS
 
-## mg852: 1.2.10.153/vc588 fix + fake 1.2.10.154/vc589
+## mg853: 1.2.10.155/vc590 VerifyError fix + fake 1.2.10.156/vc591
 
-- Stage: DONE: 153/vc588 + fake 154/vc589 LIVE, all 4 candidates byte-identical, manifest vc589 raw+jsDelivr+Worker
-- Fix: install permission inverted, verify exact-size/no-noperm-first,
+- Stage: building 155/vc590 mg853 fix, mergetypegate negative control FAIL on shipped 153 exact v2
+- Fix: verifyUpdateApk v2 Boolean overwrote SHA String -> move-result v6,
   candidate rotation on bad-*, EOF next-candidate, single-flight,
   RoyaUpdate log chip + native logs in app log, perm button text.
