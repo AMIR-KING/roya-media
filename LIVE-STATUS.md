@@ -1,6 +1,6 @@
 # Roya Media - LIVE STATUS
 
-## mg858: 1.2.10.165/vc600 version-path arrow right, fake 1.2.10.166/vc601
+## mg859: 1.2.10.167/vc602 wordmark+neon, fake 1.2.10.168/vc603
 
-- Stage: 165/166 published verified; queued next pair: sheet wordmark + neon up-to-date animation
-- Fix: update sheet version-path chip arrow points right (current -> new).
+- Stage: patching mg859 wordmark+neon
+- Items: upd sheet logo->wordmark theme-adapted; up-to-date check->neon ring 84px pick.
