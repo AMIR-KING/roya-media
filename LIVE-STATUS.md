@@ -2,5 +2,5 @@
 
 ## mg857: 1.2.10.163/vc598 single loading page, fake 1.2.10.164/vc599
 
-- Stage: toast fix added, rebuilding 163
+- Stage: 163 built+gates pass, publishing
 - Fix: native splash mg655 removed, rm-ld1 is first/only loading page.
