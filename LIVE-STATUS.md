@@ -1,6 +1,6 @@
 # Roya Media - LIVE STATUS
 
-## mg863: 1.2.10.171/vc606 whatsnew blue OK + iOS concept icons, fake 1.2.10.172/vc607
+## mg867: 1.2.10.173/vc608 About nebula style4, fake 1.2.10.174/vc609
 
-- Stage: done 171/172 published gates pass
-- Items: whatsnew OK button system blue, changelog icons colorful iOS per-concept.
+- Stage: patch applied, probing both themes
+- Items: About card nebula exact pick h360 frame #a855f7 glow18 name40 counters22 glass version pill channel glass stars static.
