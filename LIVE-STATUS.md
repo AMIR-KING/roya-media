@@ -1,4 +1,6 @@
-# LIVE-STATUS
+# Roya Media - LIVE STATUS
 
-- 1.2.10.215/vc650 published: blue top strip (rf-bar) removed mg906; installer false-error fix + 0pct candidate watchdog mg907.
-- Manifest vc650, one latest release, Windows asset preserved, FCM sent=1.
+## mg913: 1.2.10.221/vc656 mg913 irrelevant-content blocklist
+
+- Stage: patch mg913 applied, probe+build starting
+- Items: Blocklist +آموزش زبان/مووی باکس/دوره آموزشی/کلاس زبان/moviebox/language course; isValidMedia combined fa+en+title; rate>=9.9 آموزش/دوره spam blocked. Real only, no fake.
