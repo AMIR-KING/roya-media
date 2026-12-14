@@ -2,5 +2,5 @@
 
 ## mg859: 1.2.10.167/vc602 wordmark+neon, fake 1.2.10.168/vc603
 
-- Stage: building fake 168 vc603
+- Stage: publishing 167 direct
 - Items: upd sheet logo->wordmark theme-adapted; up-to-date check->neon ring 84px pick.
