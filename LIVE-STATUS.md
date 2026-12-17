@@ -1,6 +1,7 @@
-# Roya Media - LIVE STATUS
-
-## mg914: 1.2.10.221/vc656 mg914 new-episode marker
-
-- Stage: APK verified mg914 inside, publishing same vc656 (replace asset+manifest, FCM again)
-- Items: gradient strip #22b573 radius99 glow14 under quality chips, text قسمت جدید اضافه شد, baseline first open, fade+seen after 3s visible, rm.epseen.v1. Same 1.2.10.221/vc656 rebuild, no fake.
+# LIVE STATUS
+- Release Roya Media 1.2.10.228 / vc735 started
+- APK verified: 17509959 bytes, SHA256 38e4d73b4ab3fd9ed0ad028dce8544962e1b407cc47ed356a6c27582c9d29335
+- Badging: com.RoyaMedia.android vc735 1.2.10.228; signing v2/v3 OK; zipalign/unzip OK
+- Markers in final APK: mg1014=7 mg1005=10 mg1011=9; mg1008/mg1009/mg1010/mg1013=0
+- ifacegate/invokegate: 185206 invokes, 0 FAIL
+- Stage: publishing one latest release + manifest
