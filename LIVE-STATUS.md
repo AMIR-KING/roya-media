@@ -1,12 +1,8 @@
 # LIVE STATUS
-- Release Roya Media 1.2.10.228 / vc735 COMPLETE
+- Release Roya Media 1.2.10.228 / vc736 COMPLETE
 - One GitHub release only: latest / 1.2.10.228
-- APK asset: RoyaMedia-1.2.10.228.apk, 17509959 bytes
-- SHA256: 38e4d73b4ab3fd9ed0ad028dce8544962e1b407cc47ed356a6c27582c9d29335
-- Badging: com.RoyaMedia.android vc735 1.2.10.228; signing v2/v3 OK; zipalign/unzip OK
-- Markers final APK: mg1014=7 mg1005=10 mg1011=9; mg1008/mg1009/mg1010/mg1013=0
-- ifacegate/invokegate: 185206 invokes, 0 FAIL
-- Manifest exact: versionCode 735, versionName 1.2.10.228, size/SHA match
-- Live download byte-for-byte verified; Windows asset preserved
-- Bot /download serves RoyaMedia-1.2.10.228.apk; Worker rell-version vc735
+- APK asset: RoyaMedia-1.2.10.228.apk, 17526343 bytes
+- SHA256: fa9383774c675640b588b5bce229a3f1b5aed799f4d688241df3941bb6322ead
+- Update timeout fix mg1015 in final APK; changelog timeout fix first line (vc736)
+- Manifest exact: versionCode 736, versionName 1.2.10.228, size/SHA match, no fake version
 - Download: https://github.com/AMIR-KING/roya-media/releases/download/latest/RoyaMedia-1.2.10.228.apk
