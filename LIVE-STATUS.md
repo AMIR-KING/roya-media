@@ -1,2 +1,2 @@
 # Roya Media 1.2.10.305 vc871 fake update test release mg1170 verify-fix
-Stage: uploading APK, sheet gated to Amir phone only, public manifest stays 1.2.10.249/vc814, no push
+Stage: fixed 305 re-uploaded + verified byte-for-byte sha256=d4cb71012d48961cb3166160e65fb93a3892c2f0862dac15ae8339677af7b75c size=16689021 (asset, jsDelivr, raw all match); sheet gated to Amir phone only, staged manifest sha empty because installed 304 sha256File loop inverted; public manifest stays 1.2.10.249/vc814; no push sent
