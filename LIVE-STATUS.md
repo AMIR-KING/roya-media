@@ -1,2 +1,2 @@
 # Roya Media 1.2.10.358 vc926 PUBLIC update sheet for all users
-Stage: phone-tested by Amir; promoting manifest 358 force + FCM update push
+Stage: manifest 358 force live for generic+Amir devices, asset verified sha256=8a53ee7d1102b62a1bb02ea1f8d80ef662e30c24d6a3986a021bf455509ea91e size=16935402, push={"ok": true, "http": 200, "response": {"ok": true, "sent": 1, "failed": 0, "tokens": 0, "versionCode": 926, "topic": "all", "messageId": "projects/amir-dastyar/messages/648633921080408292", "validate_only": false, "note": "topic send; per-token loop removed in #184 (token list was stale 1.1.95-era data)"}}
