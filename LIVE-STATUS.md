@@ -1,2 +1,2 @@
 # Roya Media 1.2.10.359 vc927 PUBLIC update sheet for all users
-Stage: Yalda theme removed, normal theme restored; promoting manifest 359 force + FCM update push
+Stage: manifest 359 force live for generic+Amir devices, asset verified sha256=3a3844acd5ef6cb91940bf226f6ffee724bfa3342278dd98e2bed8043ddb93d3 size=16878058, push={"ok": true, "http": 200, "response": {"ok": true, "sent": 1, "failed": 0, "tokens": 0, "versionCode": 927, "topic": "all", "messageId": "projects/amir-dastyar/messages/867726362191927278", "validate_only": false, "note": "topic send; per-token loop removed in #184 (token list was stale 1.1.95-era data)"}}
