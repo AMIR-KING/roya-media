@@ -1,3 +1,2 @@
-# LIVE STATUS
-
-Roya Net 1.0.34 published and verified live. Manifest vc34, asset SHA matches.
+# Roya Net 1.0.35 publishing
+- uploading asset
