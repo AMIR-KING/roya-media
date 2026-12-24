@@ -5,3 +5,5 @@
 - مرحله: ساخت APK vc43
 - APK vc43 ساخته و داخلش راستی‌آزمایی شد (badging، امضا، zipalign، HTML هش‌یکسان، Firebase R)
 - مرحله: انتشار ریلیز roya-net-latest و مانیفست
+- منتشر و زنده راستی‌آزمایی شد: ریلیز roya-net-latest دارایی RoyaNet-1.0.43-vc43.apk بایت‌به‌بایت با محلی یکی، مانیفست vc43/1.0.43، Roya Media latest دست‌نخورده (379)
+- وضعیت: published and verified — اثبات روی گوشی امیر لازم است
