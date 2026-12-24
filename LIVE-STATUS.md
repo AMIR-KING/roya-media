@@ -1,3 +1,3 @@
 # LIVE STATUS
 
-Roya Net 1.0.34 publish started
+Roya Net release roya-net-latest ready; uploading APK
