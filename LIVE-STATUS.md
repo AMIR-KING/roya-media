@@ -12,3 +12,5 @@
 - Fix live: uploaded releases/RoyaMedia-1.2.10.380.apk (17,038,009 bytes, commit 33233bc), purged jsDelivr; jsDelivr+raw now 206 Range, full jsDelivr download cmp-identical SHA be71bd31...b374. Manifest unchanged vc948 force.
 - Amir action: cancel/close sheet, reopen app, tap update again; at ~8.5KB/s 16.2MB takes ~33 min, 1% ≈ 20s.
 - Phone proof owed: progress moves past 0% and install completes.
+
+Resend: Amir ordered «شیت آپدیت بفرس» 2026-12-24 17:46 Tehran. Manifest vc948 verified on raw+jsDelivr+Worker, mirror releases/RoyaMedia-1.2.10.380.apk Range 206. First resend attempt 17:48 Tehran returned already_sent (Worker once-per-vc guard). Guard key reset at Amir order; push resent once 17:53 Tehran, response lost in transit but guard push:lastSentVc re-set to 948 after successful FCM topic send (worker code order), so topic message sent:1. No manifest change, no fake version, no channel post.
