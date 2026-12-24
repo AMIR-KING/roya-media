@@ -1,3 +1,4 @@
 # Roya Net vc52
 
-- Stage: built, publishing release asset + manifest
+- Stage: published and verified
+- Version: 1.0.52/vc52
