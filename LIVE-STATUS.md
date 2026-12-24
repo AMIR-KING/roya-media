@@ -1,3 +1,3 @@
 # Roya Net live status
 
-- vc49/1.0.49: published and verified (splash hard-cap + fast entry)
+- vc50/1.0.50: building (crystal animation 420ms/34px/scale96/stagger55, all dock tabs)
