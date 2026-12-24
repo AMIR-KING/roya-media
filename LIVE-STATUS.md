@@ -1,3 +1,3 @@
 # LIVE STATUS
 
-Roya Net APK uploaded; publishing manifest
+Roya Net 1.0.34 published; verifying live manifest and asset
