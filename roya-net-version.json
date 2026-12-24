@@ -1,8 +1,8 @@
 {
-  "versionCode": 78,
-  "versionName": "1.0.78",
-  "notes": "نام برنامه اصلاح شد؛ نسخه جدید کنار نسخه قبلی نصب می‌شود. بعد از ورود دوباره، نسخه قبلی را حذف کنید.",
+  "versionCode": 79,
+  "versionName": "1.0.79",
+  "notes": "رابط برنامه خلوت‌تر شد؛ کارت‌های فرعی تاشو و بسته‌اند.",
   "force": false,
-  "apkUrl": "https://github.com/AMIR-KING/roya-media/releases/download/roya-net-latest/RoyaNet-1.0.78-vc78.apk",
-  "sha256": "7db7e9f259d1010f1bc2b2704853fa2e7244a7281017f739544416d91fea9c23"
+  "apkUrl": "https://github.com/AMIR-KING/roya-media/releases/download/roya-net-latest/RoyaNet-1.0.79-vc79.apk",
+  "sha256": "96d52005ea5b5988bc8ba53c1b2d3526e40f81be5849daa6bbabd357bb7b3c36"
 }
