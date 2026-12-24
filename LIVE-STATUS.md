@@ -1,3 +1,3 @@
 # LIVE-STATUS
 
-Roya Net 1.0.58/vc58: glass quota card applied, building APK
+Roya Net 1.0.58/vc58: publishing glass quota card
