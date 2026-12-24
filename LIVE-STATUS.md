@@ -1,5 +1,5 @@
-# Roya Net vc46 live status
+# Roya Net vc47 live status
 
-- Stage: published and verified
-- Version: 1.0.46/vc46
-- SHA-256: c0d7e0a09c2f996fc2e849c31eab79a9eddb34dbbd8f648111b7a587d19a1396
+- Stage: built and verified locally; publishing
+- Version: 1.0.47/vc47
+- SHA-256: c572aa06eee8f6225fce90479bf3540f9a9485c7a7315d88603319f6472ced80
