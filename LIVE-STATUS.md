@@ -1,5 +1,5 @@
-# Roya Net vc61
+# Roya Net vc62 — live status
 
-- stage: published and verified
-- version: 1.0.61/vc61
-- sha256: f506614a473c967e50a6965a054dd95ca9daf65806873039a771aaf0301dd5dd
+- Stage: root-cause fix in progress (auto-connect to HG8145V5)
+- vc61 bug: dashboard opens, chip unknown, modem unavailable card
+- Next: patch, build, verify APK, publish roya-net-latest + manifest
