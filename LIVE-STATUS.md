@@ -1,4 +1,5 @@
-# Roya Net vc45
-- Built 1.0.45/vc45: auto theme follows phone system (native uiMode bridge, live change); 780 buy panel browser-like render (wide viewport, Chrome UA, LTR WebView, force-dark off)
-- Published: roya-net-latest asset RoyaNet-1.0.45-vc45.apk + manifest vc45
-- Status: published and verified
+# Roya Net vc46 live status
+
+- Stage: built and verified locally; publishing
+- Version: 1.0.46/vc46
+- SHA-256: c0d7e0a09c2f996fc2e849c31eab79a9eddb34dbbd8f648111b7a587d19a1396
