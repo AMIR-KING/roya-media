@@ -1,5 +1,5 @@
-# Roya Net vc41 live status
+# Roya Net vc42 live status
 
-- Stage: vc41 published and verified
-- Version: 1.0.41/vc41
-- SHA-256: 895a9d1b6664b67ab671b773b7ac4e442ecef9072d1363c78a561a9f66b65625
+- Stage: vc42 publishing
+- Version: 1.0.42/vc42
+- SHA-256: fcd7a500d663a3388035afdfcb16ec5ad461cede8843604659381f2d67734d1f
