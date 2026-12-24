@@ -1,5 +1,5 @@
 # Roya Net vc47 live status
 
-- Stage: built and verified locally; publishing
+- Stage: old asset removed; uploading vc47
 - Version: 1.0.47/vc47
 - SHA-256: c572aa06eee8f6225fce90479bf3540f9a9485c7a7315d88603319f6472ced80
