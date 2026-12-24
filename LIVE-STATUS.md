@@ -1,3 +1,3 @@
 # LIVE-STATUS
 
-Roya Net 1.0.57/vc57: published and verified
+Roya Net 1.0.58/vc58: building glass quota card
