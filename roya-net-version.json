@@ -1,8 +1,8 @@
 {
-  "versionCode": 42,
-  "versionName": "1.0.42",
+  "versionCode": 43,
+  "versionName": "1.0.43",
   "notes": "بهینه سازی",
   "force": false,
-  "apkUrl": "https://github.com/AMIR-KING/roya-media/releases/download/roya-net-latest/RoyaNet-1.0.42-vc42.apk",
-  "sha256": "fcd7a500d663a3388035afdfcb16ec5ad461cede8843604659381f2d67734d1f"
+  "apkUrl": "https://github.com/AMIR-KING/roya-media/releases/download/roya-net-latest/RoyaNet-1.0.43-vc43.apk",
+  "sha256": "fad3adf68640560d7b04cd64cf2a64d56f2455a0841e1b3acb5489355c0268e2"
 }
