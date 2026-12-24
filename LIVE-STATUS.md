@@ -1,7 +1,7 @@
 # LIVE STATUS
 
-Roya Net 1.0.72/vc72 published and verified live.
-- APK: RoyaNet-1.0.72-vc72.apk (2582061 bytes)
-- SHA-256: 4a690135b788d36bc6d2eeb86800183b9dfb237d44fd0e71753a5d65f428813c
-- Tidy device sheet, flat pink/blue login cards, quota manual button removed.
+Roya Net 1.0.73/vc73 published and verified live.
+- APK: RoyaNet-1.0.73-vc73.apk (2582061 bytes)
+- SHA-256: 8a947f5b6aac19923542b31414fa0f4da6dba147cc3eac47faba5a5a3324157b
+- Creator hologram AMIR, duplicate cards removed, notifications+permissions settings cards deleted, usage card expandable.
 - Roya Media latest untouched.
