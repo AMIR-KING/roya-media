@@ -1,3 +1,3 @@
 # LIVE STATUS
 
-Roya Net release roya-net-latest ready; uploading APK
+Roya Net APK uploaded; publishing manifest
