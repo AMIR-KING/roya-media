@@ -1,7 +1,6 @@
 # LIVE STATUS
 
-Roya Net 1.0.39/vc39 — published and verified
-- Fix: HTML bugs (corrupt base64 comment removed, theme early, no shadow both themes, switch/spoiler RTL-LTR, :has fallback)
-- Fix: live appearance settings + real online probe, no fake numbers/buttons
-- APK RoyaNet-1.0.39-vc39.apk 2545197 bytes sha256 2750ac6fa0b552fa41d4b33f2a9b9ece94a1b93227e069400e22cca2436956d7
-- Live manifest vc39 and downloaded asset byte-identical to local APK (cmp identical)
+Roya Net 1.0.40/vc40 — publishing: uploading release asset
+- Fix: robust Huawei optic read (retry on live session, field-name variants) + diag conclusion built from actual rows
+- Fix: all sheet titles centered (RTL/LTR, both themes)
+- APK RoyaNet-1.0.40-vc40.apk 2545197 bytes sha256 0105434d5c3f071df7018aa049ab567790e2bead218f5fc86898838718b5a946
