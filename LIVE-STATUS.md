@@ -1,3 +1,3 @@
-# LIVE-STATUS
+# Roya Net 1.0.59/vc59
 
-Roya Net 1.0.58/vc58: published and verified
+- Stage: built, publishing release asset…
