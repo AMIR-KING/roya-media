@@ -1,8 +1,8 @@
 {
-  "versionCode": 64,
-  "versionName": "1.0.64",
+  "versionCode": 65,
+  "versionName": "1.0.65",
   "notes": "بهینه سازی",
   "force": false,
-  "apkUrl": "https://github.com/AMIR-KING/roya-media/releases/download/roya-net-latest/RoyaNet-1.0.64-vc64.apk",
-  "sha256": "5c974d207de7885e85e1d9d8e24000cf376a54ea1fadb2f44646409576a6c1cd"
+  "apkUrl": "https://github.com/AMIR-KING/roya-media/releases/download/roya-net-latest/RoyaNet-1.0.65-vc65.apk",
+  "sha256": "5be23b57a97459f3b76578796bb289ca7937a772e32c2f8e49398602d2181411"
 }
