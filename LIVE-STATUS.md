@@ -1,6 +1,3 @@
-# Roya Net vc51
+# Roya Net vc52
 
-- وضعیت: published and verified
-- نسخه: 1.0.51/vc51
-- حذف توضیح‌های اضافی کارت‌ها؛ توضیح لازم ساده و روزمره.
-- فیکس برگشت از تاریخچه: بدون پیام قطع دروغین.
+- Stage: built, publishing release asset + manifest
