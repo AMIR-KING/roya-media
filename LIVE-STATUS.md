@@ -1,3 +1,5 @@
-# Roya Net live status
+# Roya Net vc51
 
-- vc50/1.0.50: published and verified (crystal animation 420ms/34px/scale96/stagger55 all dock tabs + dashboard subtitle)
+- مرحله: انتشار Roya Net 1.0.51/vc51 در حال انجام است.
+- حذف توضیح‌های اضافی کارت‌ها و بازنویسی ساده توضیح‌های لازم.
+- فیکس برگشت از تاریخچه.
