@@ -1,3 +1,3 @@
 # Roya Net LIVE STATUS
 
-- vc44: building — remove dock from app-lock screen (modem + mobile)
+- vc44: built and verified in APK — publishing
