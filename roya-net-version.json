@@ -1,8 +1,8 @@
 {
-  "versionCode": 50,
-  "versionName": "1.0.50",
+  "versionCode": 51,
+  "versionName": "1.0.51",
   "notes": "بهینه سازی",
   "force": false,
-  "apkUrl": "https://github.com/AMIR-KING/roya-media/releases/download/roya-net-latest/RoyaNet-1.0.50-vc50.apk",
-  "sha256": "a1aded521cc9271c3ac0ddb11c0a646c860df72499f392581b7063b7ed22c417"
+  "apkUrl": "https://github.com/AMIR-KING/roya-media/releases/download/roya-net-latest/RoyaNet-1.0.51-vc51.apk",
+  "sha256": "2d25167f3d3d7af600fa30877142c17905a85af2a4c844c0b2f8158858e91e46"
 }
