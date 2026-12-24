@@ -1,3 +1,3 @@
-# Roya Net LIVE STATUS
-
-- vc44 / 1.0.44: published and verified live byte-identical — dock removed from app-lock screen
+# Roya Net vc45
+- Stage: built 1.0.45/vc45 (auto theme follows system + 780 buy panel render fix)
+- Stage: publishing release asset + manifest
