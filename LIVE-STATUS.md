@@ -1,3 +1,3 @@
 # Roya Net live status
 
-- vc48: published and verified RoyaNet-1.0.48-vc48.apk (mobile-only FAQ)
+- vc49/1.0.49: publishing (splash hard-cap + fast entry)
