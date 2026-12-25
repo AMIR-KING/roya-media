@@ -1,8 +1,8 @@
 {
-  "versionCode": 90,
-  "versionName": "1.0.90",
+  "versionCode": 91,
+  "versionName": "1.0.91",
   "notes": "بهینه سازی",
   "force": true,
-  "apkUrl": "https://github.com/AMIR-KING/roya-media/releases/download/roya-net-latest/RoyaNet-1.0.90-vc90.apk",
-  "sha256": "0864055ca42ffc604a20a68ad539be01c08f8024a0ece4d0e2c9b4e438e402cc"
+  "apkUrl": "https://github.com/AMIR-KING/roya-media/releases/download/roya-net-latest/RoyaNet-1.0.91-vc91.apk",
+  "sha256": "b71361ce020cfdce6d7da42172560d533cba1b4915c6bfac4e66016ae759ac6f"
 }
