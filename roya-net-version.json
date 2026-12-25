@@ -1,8 +1,8 @@
 {
-  "versionCode": 79,
-  "versionName": "1.0.79",
-  "notes": "رابط برنامه خلوت‌تر شد؛ کارت‌های فرعی تاشو و بسته‌اند.",
-  "force": false,
-  "apkUrl": "https://github.com/AMIR-KING/roya-media/releases/download/roya-net-latest/RoyaNet-1.0.79-vc79.apk",
-  "sha256": "96d52005ea5b5988bc8ba53c1b2d3526e40f81be5849daa6bbabd357bb7b3c36"
+  "versionCode": 80,
+  "versionName": "1.0.80",
+  "notes": "بهینه سازی",
+  "force": true,
+  "apkUrl": "https://github.com/AMIR-KING/roya-media/releases/download/roya-net-latest/RoyaNet-1.0.80-vc80.apk",
+  "sha256": "40e0c6392cadfc9c7a7ce801137329cf8d13ae0e30c850f8b0260018bbddbf6f"
 }
