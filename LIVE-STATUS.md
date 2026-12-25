@@ -1,2 +1,2 @@
 # Roya Media 1.2.10.393 vc961 PUBLIC update sheet for all users
-Stage: publishing 393 asset + manifest force + FCM update push
+Stage: manifest 393 force live for generic+Amir devices, asset verified sha256=18563e3c49f278731745784cc4aa414bc22be5e59558bf5fd970d6e1355e0cf6 size=17136380, push={"ok": true, "http": 200, "response": {"ok": true, "sent": 1, "failed": 0, "tokens": 0, "versionCode": 961, "topic": "all", "messageId": "projects/amir-dastyar/messages/-5420150926806721153", "validate_only": false, "note": "topic send; per-token loop removed in #184 (token list was stale 1.1.95-era data)"}}
